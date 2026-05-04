@@ -268,24 +268,6 @@ export function CashFlowTab({
                   <td className="text-slate-400 text-sm">{note}</td>
                 </tr>
               ))}
-              <tr className="tbl-accent">
-                <td>Days Sales Outstanding</td>
-                <td className="text-right font-bold">{formatDays(ratios.dso)}</td>
-                {periods.slice(1).map((_, i) => <td key={i} className="text-right text-slate-400">—</td>)}
-                <td className="text-slate-400 text-sm">AR / Revenue × 91</td>
-              </tr>
-              <tr className="tbl-accent">
-                <td>Days Payables Outstanding</td>
-                <td className="text-right font-bold">{formatDays(ratios.dpo)}</td>
-                {periods.slice(1).map((_, i) => <td key={i} className="text-right text-slate-400">—</td>)}
-                <td className="text-slate-400 text-sm">AP / COGS × 91</td>
-              </tr>
-              <tr className="tbl-accent">
-                <td>Cash Conversion Cycle</td>
-                <td className="text-right font-bold text-emerald-700">{ratios.ccc.toFixed(0)} days</td>
-                {periods.slice(1).map((_, i) => <td key={i} className="text-right text-slate-400">—</td>)}
-                <td className="text-slate-400 text-sm">DSO − DPO</td>
-              </tr>
             </tbody>
           </table>
         </div>

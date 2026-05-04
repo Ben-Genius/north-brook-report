@@ -92,7 +92,7 @@ export function RevenueTab({
         title="Revenue Deep Dive — Concentration Risk Requires Urgent Board Attention"
         body={
           <>
-            Total Q1 2026 revenue of <strong>GHS 17.04M</strong> is derived from six active clients. However, <strong>De Simone Ltd accounts for GHS 15.63M — 91.7% of total revenue</strong>. This level of single-client dependency represents a material and elevated business risk. Any disruption, renegotiation or termination of the De Simone contract would have an immediate and severe impact on revenue and profitability. The Board should formally acknowledge this risk and direct management to present a client diversification strategy within the next quarter. The remaining five clients collectively contribute only GHS 1.41M (8.3%), highlighting that no secondary revenue pillar currently exists. Service line diversification across Logistics Support, Technical Works and Manpower Services is positive structurally, but effective diversification requires a broader active client base.
+            Total Q1 2026 revenue of <strong>GHS 16.91M</strong> is derived from six major clients and several smaller clients. However, <strong>De Simone Ltd. accounts for GHS 15.63M, representing 91.7% of total revenue</strong>. This level of dependency on a single client constitutes a significant and elevated business risk. Given that the De Simone project is nearing completion, its conclusion is expected to have a severe impact on both revenue and profitability. The Board should direct management to prioritize client diversification to mitigate the risk associated with project maturity.
           </>
         }
       />

@@ -4,16 +4,13 @@ import {
   ResponsiveContainer,
   AreaChart,
   Area,
-  BarChart,
-  Bar,
   CartesianGrid,
   XAxis,
   YAxis,
   Tooltip,
-  Cell,
 } from "recharts";
 import { DashboardModel } from "@/types/dashboard";
-import { formatCompact, formatMoney, formatPercent, formatTimes } from "@/lib/dashboard/format";
+import { formatCompact, formatPercent, formatTimes } from "@/lib/dashboard/format";
 import {
   TrendingUp, TrendingDown, CheckCircle, AlertTriangle, XCircle,
   ShieldAlert, BarChart3, DollarSign, Activity, Target, Layers,
@@ -81,7 +78,6 @@ export function ExecutiveSummaryTab({ model, selectedPeriod, priorPeriod, allPer
   const r  = model.incomeStatementSeries;
   const bs = model.balanceSheetSeries;
   const rt = model.ratios;
-  const sv = model.shareholderView;
 
   const hasPrior = priorPeriod !== null;
   const safePct  = (a: number, b: number) => b !== 0 ? (a - b) / Math.abs(b) : 0;
@@ -123,22 +119,22 @@ export function ExecutiveSummaryTab({ model, selectedPeriod, priorPeriod, allPer
     {
       rag: concPct > 0.8 ? "red" as RAG : "amber" as RAG,
       title: `Customer Concentration — ${concentration.name}`,
-      detail: `${formatPercent(concPct)} of revenue from one client. Immediate diversification strategy required. Board action item.`,
+      detail: `${formatPercent(concPct)} of revenue from one client. Project nearing completion — conclusion expected to have severe impact on revenue and profitability. Urgent diversification required.`,
     },
     {
-      rag: rt.debtToEquity > 3.5 ? "amber" as RAG : "green" as RAG,
+      rag: rt.debtToEquity > 0 ? "amber" as RAG : "green" as RAG,
       title: `Financial Leverage — D/E ${formatTimes(rt.debtToEquity)}`,
-      detail: `Leverage above the 2.0x benchmark. All liabilities are operational (no bank debt). Equity base growing — target D/E below 2.5x by FY2026 year-end.`,
+      detail: `Company has no bank debts on its books; Debt to Equity ratio is zero. Highly stable capital structure with no financial leverage risk.`,
     },
     {
       rag: rt.currentRatio >= 1.5 ? "green" as RAG : rt.currentRatio >= 1.0 ? "amber" as RAG : "red" as RAG,
       title: `Liquidity — Current Ratio ${formatTimes(rt.currentRatio)}`,
-      detail: `Below the 1.5x optimal threshold. Net Working Capital is positive at ${formatCompact(rt.netWorkingCapital)}. Accelerate receivables collection to improve cash buffer.`,
+      detail: `${rt.currentRatio >= 1.5 ? "Strong" : "Adequate"} liquidity position. Net Working Capital is positive at ${formatCompact(rt.netWorkingCapital)}. Maintain focus on receivables collection.`,
     },
     {
       rag: rt.grossMargin >= 0.3 ? "green" as RAG : "amber" as RAG,
       title: `Gross Margin — ${formatPercent(rt.grossMargin)}`,
-      detail: `Margin ${rt.grossMargin >= 0.3 ? "meets" : "below"} the 30% benchmark. ${rt.grossMargin >= 0.3 ? "Pricing discipline is holding." : "Review contract pricing and direct cost recovery."}`,
+      detail: `Margin ${rt.grossMargin >= 0.3 ? "meets" : "below"} the 30% benchmark. Performance reflects revised project cost structures for Q1 2026.`,
     },
   ];
 
@@ -329,8 +325,8 @@ export function ExecutiveSummaryTab({ model, selectedPeriod, priorPeriod, allPer
             {[
               { label: "Revenue (FY2026E)",      val: formatCompact(annualisedRevenue),  vs: formatCompact(58545664.29), vsLabel: "FY2025 actual", color: C.navy    },
               { label: "Gross Profit (FY2026E)", val: formatCompact(annualisedGP),       vs: formatCompact(10923149.5),  vsLabel: "FY2025 actual", color: C.emerald },
-              { label: "EBITDA (FY2026E)",       val: formatCompact(annualisedEBITDA),   vs: formatCompact(1890000),     vsLabel: "FY2025 actual", color: C.blue    },
-              { label: "Net PBT (FY2026E)",      val: formatCompact(annualisedPBT),      vs: formatCompact(2422322.56),  vsLabel: "FY2025 actual", color: C.purple  },
+              { label: "EBITDA (FY2026E)",       val: formatCompact(annualisedEBITDA),   vs: formatCompact(2489580.26),  vsLabel: "FY2025 actual", color: C.blue    },
+              { label: "Net PBT (FY2026E)",      val: formatCompact(annualisedPBT),      vs: formatCompact(2812259.75),  vsLabel: "FY2025 actual", color: C.purple  },
             ].map(({ label, val, vs, vsLabel, color }) => (
               <div key={label} className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
@@ -343,48 +339,6 @@ export function ExecutiveSummaryTab({ model, selectedPeriod, priorPeriod, allPer
         </div>
       )}
 
-      {/* ── Row 5: Period Comparison Table ── */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="text-sm font-bold text-slate-900 mb-4">Condensed P&L — All Periods</h3>
-        <div className="overflow-x-auto">
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th className="text-left">Metric</th>
-                {r.periods.map((p) => <th key={p} className="text-right">{p}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { label: "Revenue",         vals: r.revenue },
-                { label: "Gross Profit",    vals: r.grossProfit },
-                { label: "EBITDA",          vals: r.ebitda },
-                { label: "Operating Income",vals: r.operatingIncome },
-                { label: "Net Profit (PBT)",vals: r.pbt },
-              ].map(({ label, vals }) => (
-                <tr key={label}>
-                  <td className="font-medium text-slate-800">{label}</td>
-                  {vals.map((v, i) => (
-                    <td key={i} className="text-right tabular-nums font-semibold text-slate-900">
-                      {formatCompact(v)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              <tr className="tbl-accent">
-                <td>Gross Margin %</td>
-                {r.grossProfit.map((gp, i) => (
-                  <td key={i} className="text-right">
-                    <span className={`text-xs font-bold px-2 py-0.5 rounded-md ${r.revenue[i] && gp / r.revenue[i] >= 0.3 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
-                      {r.revenue[i] ? formatPercent(gp / r.revenue[i]) : "—"}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   );
 }

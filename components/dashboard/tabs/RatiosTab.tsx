@@ -8,8 +8,6 @@ import {
   PolarAngleAxis,
   PolarRadiusAxis,
   Tooltip,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -165,13 +163,6 @@ export function RatiosTab({ ratios }: { ratios: RatioModel }) {
     { metric: "EBITDA\nMargin", value: Math.min(ratios.ebitdaMargin * 100, 100) },
   ];
 
-  /* ── Working capital bar ── */
-  const wcData = [
-    { metric: "DSO (days)", value: ratios.dso, color: C.blue },
-    { metric: "DPO (days)", value: ratios.dpo, color: C.navy },
-    { metric: "NWC (GHS M)", value: ratios.netWorkingCapital / 1e6, color: C.emerald },
-  ];
-
   const tableRows = [
     { category: "Liquidity", metric: "Current Ratio", value: ratios.currentRatio, fmt: formatTimes, benchmark: "> 1.5x", status: getStatus(ratios.currentRatio, 1.5, 1.0) },
     { category: "Liquidity", metric: "Quick Ratio", value: ratios.quickRatio, fmt: formatTimes, benchmark: "> 1.0x", status: getStatus(ratios.quickRatio, 1.0, 0.5) },
@@ -214,57 +205,22 @@ export function RatiosTab({ ratios }: { ratios: RatioModel }) {
         ))}
       </div>
 
-      {/* ── Row 2: Radar + Working Capital bars ── */}
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-4">
-            <h3 className="text-base font-semibold text-slate-900">Financial Health Radar</h3>
-            <SectionNote>Each axis represents a normalised score (0–100) for a key financial dimension. A larger, more symmetrical shape indicates a more balanced and healthy financial position. The current profile shows strong profitability and efficiency (favourable CCC) but compressed solvency and liquidity scores — reflecting the leveraged capital structure.</SectionNote>
-          </div>
-          <div style={{ height: 280 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radarData}>
-                <PolarGrid stroke="#e2e8f0" />
-                <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11, fill: "#64748b" }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Score" dataKey="value" stroke={C.navy} fill={C.navy} fillOpacity={0.25} strokeWidth={2} />
-                <Tooltip content={<RadarTooltip />} />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
+      {/* ── Row 2: Radar ── */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-4">
+          <h3 className="text-base font-semibold text-slate-900">Financial Health Radar</h3>
+          <SectionNote>Each axis represents a normalised score (0–100) for a key financial dimension. A larger, more symmetrical shape indicates a more balanced and healthy financial position. The current profile shows strong profitability and efficiency (favourable CCC) but compressed solvency and liquidity scores — reflecting the leveraged capital structure.</SectionNote>
         </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-4">
-            <h3 className="text-base font-semibold text-slate-900">Working Capital Cycle</h3>
-            <SectionNote>DSO of 64 days indicates clients are typically settled within two months of invoicing. DPO of 27 days (trade payables only) means the Company settles suppliers in under a month. The Cash Conversion Cycle of 37 days is the net working capital "gap" — the period between cash outflow (paying suppliers) and cash inflow (collecting from clients). Management should aim to reduce this by accelerating collections and extending trade payable terms where feasible.</SectionNote>
-          </div>
-          <div className="space-y-4 mt-2">
-            {[
-              { label: "Days Sales Outstanding (DSO)", value: ratios.dso, formatted: formatDays(ratios.dso), status: getStatus(ratios.dso, 45, 75, false), color: C.blue, note: "Target < 45 days" },
-              { label: "Days Payables Outstanding (DPO)", value: ratios.dpo, formatted: formatDays(ratios.dpo), status: getStatus(ratios.dpo, 30, 15) as RatioStatus, color: C.navy, note: "Based on trade payables — target > 30 days to improve cash retention" },
-              { label: "Cash Conversion Cycle (CCC)", value: Math.abs(ratios.ccc), formatted: `${ratios.ccc.toFixed(0)} days`, status: ratios.ccc < 30 ? "good" : "warn" as RatioStatus, color: ratios.ccc < 30 ? C.emerald : C.amber, note: "Working capital gap — days between paying suppliers and receiving from clients. Lower is better." },
-            ].map(({ label, value, formatted, status, color, note }) => {
-              const cfg = statusConfig[status];
-              return (
-                <div key={label} className="rounded-xl bg-slate-50 p-4 border border-slate-100">
-                  <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm font-medium text-slate-700">{label}</p>
-                    <span className={`text-xl font-bold`} style={{ color }}>{formatted}</span>
-                  </div>
-                  <p className="text-xs text-slate-400">{note}</p>
-                  <div className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.text}`}>
-                    <cfg.Icon className="h-3 w-3" />
-                    {cfg.label}
-                  </div>
-                </div>
-              );
-            })}
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <p className="text-xs text-slate-600 font-semibold">Net Working Capital: <strong className="text-slate-900">{formatMoney(ratios.netWorkingCapital)}</strong></p>
-              <p className="text-xs text-slate-500 mt-0.5">Positive NWC confirms current assets exceed current obligations — the Company can meet short-term liabilities as they fall due.</p>
-            </div>
-          </div>
+        <div style={{ height: 280 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <RadarChart data={radarData}>
+              <PolarGrid stroke="#e2e8f0" />
+              <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11, fill: "#64748b" }} />
+              <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
+              <Radar name="Score" dataKey="value" stroke={C.navy} fill={C.navy} fillOpacity={0.25} strokeWidth={2} />
+              <Tooltip content={<RadarTooltip />} />
+            </RadarChart>
+          </ResponsiveContainer>
         </div>
       </div>
 

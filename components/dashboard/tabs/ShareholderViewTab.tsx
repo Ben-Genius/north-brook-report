@@ -4,19 +4,11 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
   Cell,
   Tooltip,
   CartesianGrid,
   XAxis,
   YAxis,
-  Legend,
-  ComposedChart,
-  Line,
-  LineChart,
-  AreaChart,
-  Area,
 } from "recharts";
 import { formatPercent, formatTimes, formatMoney, formatCompact } from "@/lib/dashboard/format";
 import { TrendingUp, TrendingDown, Award, ShieldCheck, AlertTriangle, Zap, DollarSign, BarChart3 } from "lucide-react";
@@ -117,23 +109,6 @@ export function ShareholderViewTab({
     { metric: "EBITDA", value: data.ebitdaGrowth * 100, color: C.purple },
   ];
 
-  /* ── Leverage donut ── */
-  const totalParts = 1 + data.debtToEquity;
-  const leverageDonut = [
-    { name: "Equity", value: (1 / totalParts) * 100, color: C.emerald },
-    { name: "Debt", value: (data.debtToEquity / totalParts) * 100, color: C.red },
-  ];
-
-  const DonutTooltip = ({ active, payload }: any) => {
-    if (!active || !payload?.length) return null;
-    return (
-      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xl text-sm">
-        <p className="font-semibold">{payload[0].name}</p>
-        <p className="text-slate-500">{payload[0].value.toFixed(1)}% of total capital</p>
-      </div>
-    );
-  };
-
   /* ── Return comparison bar ── */
   const returnData = [
     { name: "ROE", value: data.roe * 100, label: "Return on Equity" },
@@ -163,18 +138,6 @@ export function ShareholderViewTab({
           <div className="rounded-xl bg-white/10 p-3">
             <Award className="h-8 w-8 text-white" />
           </div>
-        </div>
-        <div className="mt-5 grid grid-cols-3 gap-4 border-t border-white/20 pt-4">
-          {[
-            { label: "ROE", val: formatPercent(data.roe), note: "Return on Equity" },
-            { label: "ROA", val: formatPercent(data.roa), note: "Return on Assets" },
-            { label: "D/E Ratio", val: formatTimes(data.debtToEquity), note: "Debt-to-Equity" },
-          ].map(({ label, val, note }) => (
-            <div key={label}>
-              <p className="text-xs text-blue-300">{note}</p>
-              <p className="text-xl font-bold text-white mt-0.5">{val}</p>
-            </div>
-          ))}
         </div>
       </div>
 
@@ -212,8 +175,8 @@ export function ShareholderViewTab({
         />
       </div>
 
-      {/* ── Row 2: Growth metrics + Leverage donut ── */}
-      <div className="grid gap-5 lg:grid-cols-3">
+      {/* ── Row 2: Growth metrics + Growth chart ── */}
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* Growth pills */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
           <div className="mb-2">
@@ -252,52 +215,6 @@ export function ShareholderViewTab({
             </ResponsiveContainer>
           </div>
         </div>
-
-        {/* Leverage donut */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-4">
-            <h3 className="text-base font-semibold text-slate-900">Capital Structure</h3>
-            <SectionNote>The capital structure shows 79.5% of operations financed through trade and supplier obligations, with 20.5% equity. While this implies high leverage, it is important to note that all liabilities are operational (no interest-bearing bank debt), and the equity proportion is growing quarter-on-quarter as profits are retained.</SectionNote>
-          </div>
-          <div style={{ height: 200 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={leverageDonut}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={58}
-                  outerRadius={88}
-                  paddingAngle={3}
-                  dataKey="value"
-                  startAngle={90}
-                  endAngle={-270}
-                >
-                  {leverageDonut.map((d, i) => (
-                    <Cell key={i} fill={d.color} stroke="#fff" strokeWidth={2} />
-                  ))}
-                </Pie>
-                <Tooltip content={<DonutTooltip />} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="space-y-2 mt-1">
-            {leverageDonut.map((d) => (
-              <div key={d.name} className="flex items-center justify-between text-sm">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.color }} />
-                  <span className="text-slate-600">{d.name}</span>
-                </div>
-                <span className="font-bold text-slate-900">{d.value.toFixed(1)}%</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 rounded-xl p-3 border border-slate-200 bg-slate-50 text-xs text-slate-600">
-            {data.debtToEquity > 3
-              ? `D/E ${formatTimes(data.debtToEquity)} — high leverage, equity base strengthening as earnings retained.`
-              : `D/E ${formatTimes(data.debtToEquity)} — within manageable range.`}
-          </div>
-        </div>
       </div>
 
       {/* ── Row 3: ROE vs ROA bar + summary table ── */}
@@ -307,7 +224,7 @@ export function ShareholderViewTab({
             <h3 className="text-base font-semibold text-slate-900">Return Metrics Comparison</h3>
             <SectionNote>ROE of 109.9% far exceeds ROA of 22.5% — the difference (the "leverage spread") reflects that borrowed capital is amplifying returns to equity holders. This is beneficial when the business generates returns above the cost of liabilities, as is currently the case. Shareholders are earning significantly more per GHS of equity invested than the overall asset base would suggest.</SectionNote>
           </div>
-          <div style={{ height: 220 }}>
+          <div style={{ height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={returnData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
@@ -321,16 +238,6 @@ export function ShareholderViewTab({
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
-          </div>
-          <div className="mt-3 flex gap-3">
-            <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
-              <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">ROE</p>
-              <p className="text-xl font-bold text-slate-900">{formatPercent(data.roe)}</p>
-            </div>
-            <div className="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
-              <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">ROA</p>
-              <p className="text-xl font-bold text-slate-900">{formatPercent(data.roa)}</p>
-            </div>
           </div>
         </div>
 

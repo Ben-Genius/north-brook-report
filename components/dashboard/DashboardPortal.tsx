@@ -45,9 +45,9 @@ const tabMeta: Record<DashboardTab, { title: string; subtitle: string }> = {
  */
 const PNL_TO_BS_START: Record<number, number> = {
   0: 0, // Q1 2026  → start at Mar 2026
-  1: 1, // FY 2025  → start at Dec 2025
-  2: 2, // FY 2024  → start at Mar 2025 (closest available)
-  3: 2, // FY 2023  → start at Mar 2025 (only available historical BS)
+  1: 1, // Q1 2025  → start at Mar 2025
+  2: 2, // FY 2025  → start at Dec 2025
+  3: 3, // FY 2024  → start at Dec 2024
 };
 
 export function DashboardPortal({ data }: { data: DashboardData }) {

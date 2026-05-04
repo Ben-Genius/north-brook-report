@@ -63,13 +63,6 @@ export interface DashboardData {
   customerRevenue: { customers: CustomerRevenueItem[] };
   segmentRevenue: { segments: SegmentRevenueItem[] };
   balanceSheet: BalanceSheetData;
-  benchmarks: {
-    topCustomerShare: number;
-    revenueQ12026: number;
-    grossProfitQ12026: number;
-    operatingIncomeQ12026: number;
-    pbtQ12026: number;
-  };
 }
 
 export interface KpiCard {
