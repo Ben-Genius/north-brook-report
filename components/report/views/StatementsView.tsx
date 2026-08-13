@@ -40,10 +40,10 @@ export function StatementsView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="Section 5 — the core statements">
+        <SectionTitle kicker="04 — the core statements">
           Income statement, balance sheet and cash flow
         </SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatTile
             label="Total assets"
             value={moneyShort(t.jun2026.totalAssets)}

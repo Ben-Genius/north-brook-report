@@ -70,7 +70,7 @@ export function ReportShell() {
   );
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[1400px] flex-col lg:flex-row">
+    <div className="flex min-h-screen w-full flex-col lg:flex-row">
       {/* Mobile bar */}
       <div
         className="no-print sticky top-0 z-40 flex items-center justify-between border-b bg-[var(--surface)]/90 px-4 py-3 backdrop-blur-xl lg:hidden"
@@ -138,7 +138,7 @@ export function ReportShell() {
       </aside>
 
       {/* Content */}
-      <main className="min-w-0 flex-1 px-4 pb-16 pt-6 sm:px-8 lg:pt-10">
+      <main className="min-w-0 flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-10 xl:px-14">
         <div key={section} className="rise">
           {section === "q2" && <QuarterView />}
           {section === "qoq" && <QoQView />}

@@ -56,22 +56,31 @@ function TooltipBox({ title, rows }: { title: string; rows: { label: string; val
 
 type TooltipRenderProps = TooltipContentProps;
 
-const makeTooltip =
-  (format: (v: number) => string, nameMap?: Record<string, string>) =>
-  ({ active, payload, label }: TooltipRenderProps) => {
-    if (!active || !payload?.length) return null;
-    return (
-      <TooltipBox
-        title={String(label ?? "")}
-        rows={payload
-          .filter((p) => p.value !== undefined && p.value !== null)
-          .map((p) => ({
-            label: String(nameMap?.[String(p.dataKey)] ?? p.name ?? p.dataKey ?? ""),
-            value: format(Number(p.value ?? 0)),
-            color: p.color,
-          }))}
-      />
-    );
+function TooltipContent({
+  active,
+  payload,
+  label,
+  format,
+  nameMap,
+}: TooltipRenderProps & { format: (v: number) => string; nameMap?: Record<string, string> }) {
+  if (!active || !payload?.length) return null;
+  return (
+    <TooltipBox
+      title={String(label ?? "")}
+      rows={payload
+        .filter((p) => p.value !== undefined && p.value !== null)
+        .map((p) => ({
+          label: String(nameMap?.[String(p.dataKey)] ?? p.name ?? p.dataKey ?? ""),
+          value: format(Number(p.value ?? 0)),
+          color: p.color,
+        }))}
+    />
+  );
+}
+
+const makeTooltip = (format: (v: number) => string, nameMap?: Record<string, string>) =>
+  function ChartTooltip(props: TooltipRenderProps) {
+    return <TooltipContent {...props} format={format} nameMap={nameMap} />;
   };
 
 export function ChartFrame({
@@ -240,21 +249,30 @@ export function WaterfallChart({
   height?: number;
   format?: (v: number) => string;
 }) {
+  const rows: {
+    period: string;
+    base: number;
+    delta: number;
+    value: number;
+    isTotal: boolean;
+    color: string;
+  }[] = [];
   let running = 0;
-  const data = steps.map((s) => {
+  for (const s of steps) {
     const isTotal = s.type === "total";
     const start = isTotal ? 0 : running;
     const end = isTotal ? s.value : running + s.value;
     running = end;
-    return {
+    rows.push({
       period: s.name,
       base: Math.min(start, end),
       delta: Math.abs(end - start),
       value: s.value,
       isTotal,
       color: isTotal ? "var(--ink)" : s.value >= 0 ? "var(--series-1)" : "var(--critical)",
-    };
-  });
+    });
+  }
+  const data = rows;
 
   return (
     <ChartFrame
@@ -737,7 +755,7 @@ export function LabelledBars({
             <LabelList
               dataKey="value"
               position="right"
-              formatter={(v: number) => format(v)}
+              formatter={(v) => format(Number(v ?? 0))}
               style={{ fill: "var(--ink-2)", fontSize: 12 }}
             />
           </Bar>

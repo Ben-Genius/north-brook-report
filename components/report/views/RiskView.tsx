@@ -44,10 +44,10 @@ export function RiskView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="Section 8 — risk and compliance">
+        <SectionTitle kicker="05 — risk & compliance">
           Tax, legal, covenants and concentration
         </SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatTile
             label="Critical compliance items"
             value={String(critical)}

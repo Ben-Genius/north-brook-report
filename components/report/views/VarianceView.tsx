@@ -31,10 +31,10 @@ export function VarianceView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="Section 6 — variance analysis">
+        <SectionTitle kicker="05 — variance analysis">
           Budget versus actual, and forecast versus actual
         </SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatTile
             label="H1 revenue vs budget"
             value={pct(h1.revenue / budgetH1.revenue, 0)}
