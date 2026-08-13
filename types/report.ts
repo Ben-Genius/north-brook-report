@@ -96,6 +96,60 @@ export interface ReportData {
   relatedParties: { dueFrom: NamedValue[]; dueTo: NamedValue[] };
   quarterEndCash: { period: string; value: number }[];
   tax: { currentTax: TaxRow; deferredTax: TaxRow; levy: TaxRow };
+  budget: {
+    year: string;
+    basis: string;
+    fy: {
+      revenue: number;
+      directCost: number;
+      opex: number;
+      financeIncome: number;
+      tax: number;
+    };
+    varianceNotes: string[];
+  };
+  forecast: {
+    basis: string;
+    startLabel: string;
+    months: string[];
+    assumptions: {
+      openingCash: number;
+      monthlyRevenue: Record<"downside" | "base" | "upside", number>;
+      priorMonthRevenue: number;
+      directCostRatio: number;
+      monthlyOverheads: number;
+      collectedInMonth: number;
+      openingTradeReceivables: number;
+      receivableReleaseMonths: number;
+      quarterlyTaxPayment: number;
+      taxPaymentMonths: number[];
+      monthlyStatutorySettlement: number;
+    };
+    assumptionNotes: string[];
+  };
+  capitalAllocation: {
+    item: string;
+    amount: number;
+    timing: string;
+    committed: string;
+    note: string;
+  }[];
+  compliance: { area: string; status: "ok" | "attention" | "critical"; detail: string }[];
+  covenants: {
+    metric: string;
+    value: number;
+    threshold: number;
+    direction: "min" | "max";
+    format: "times" | "percent";
+    note: string;
+  }[];
+  executive: {
+    status: string;
+    wins: string[];
+    risks: string[];
+    market: string[];
+    notApplicable: string;
+  };
   notes: Record<"q2" | "q1q2" | "h1" | "position", string[]>;
 }
 

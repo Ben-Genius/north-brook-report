@@ -228,6 +228,28 @@ export function Legend({ items }: { items: { name: string; color: string; value?
   );
 }
 
+const STATUS: Record<string, { color: string; icon: string; label: string }> = {
+  ok: { color: "var(--good-text)", icon: "✓", label: "On track" },
+  attention: { color: "#8a6100", icon: "!", label: "Needs attention" },
+  critical: { color: "var(--critical)", icon: "▲", label: "Critical" },
+};
+
+/** Status is never carried by colour alone — icon and label travel with it. */
+export function StatusPill({ status, label }: { status: "ok" | "attention" | "critical"; label?: string }) {
+  const s = STATUS[status];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium"
+      style={{ color: s.color, borderColor: "currentColor" }}
+    >
+      <span aria-hidden className="text-[10px] leading-none">
+        {s.icon}
+      </span>
+      {label ?? s.label}
+    </span>
+  );
+}
+
 export function MoneyDelta({ value }: { value: number }) {
   const tone = value > 0 ? "var(--good-text)" : value < 0 ? "var(--critical)" : "var(--ink-3)";
   return (

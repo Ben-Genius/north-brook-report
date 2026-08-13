@@ -1,5 +1,5 @@
 import { Callout, Card, DataTable, MoneyDelta, SectionTitle, StatTile } from "@/components/report/Primitives";
-import { CompareFacets, MixBars, Waterfall } from "@/components/report/Bars";
+import { MixChart, SignedBars, WaterfallChart } from "@/components/report/Charts";
 import {
   SEGMENT_COLOR,
   pctChange,
@@ -28,72 +28,58 @@ export function HalfYearView() {
     { key: "pat", label: "Profit after tax", a: ly.pat, b: now.pat, emphasis: true },
   ];
 
-  const opexRows = report.opexDetail
-    .map((r) => ({ name: r.name, ly: r["H1 2025"], now: r["Q1 2026"] + r["Q2 2026"] }))
-    .sort((x, y) => Math.abs(y.now - y.ly) - Math.abs(x.now - x.ly));
+  const opexMovers = report.opexDetail
+    .map((r) => ({ name: r.name, value: r["Q1 2026"] + r["Q2 2026"] - r["H1 2025"] }))
+    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
+    .slice(0, 6);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionTitle kicker="Section 3 — year on year">
-          H1 2026 vs H1 2025 · the first six months against last year
-        </SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <StatTile
-            label="Revenue"
-            value={moneyShort(now.revenue)}
-            sub={`H1 2025: ${moneyShort(ly.revenue)}`}
-            delta={pctChange(now.revenue, ly.revenue)}
-          />
-          <StatTile
-            label="Gross profit"
-            value={moneyShort(now.grossProfit)}
-            sub={`margin ${pct(now.grossMargin)} vs ${pct(ly.grossMargin)}`}
-            delta={pctChange(now.grossProfit, ly.grossProfit)}
-          />
-          <StatTile
-            label="Overheads"
-            value={moneyShort(now.opex)}
-            sub={`H1 2025: ${moneyShort(ly.opex)}`}
-            delta={pctChange(now.opex, ly.opex)}
-            deltaTone="bad"
-          />
-          <StatTile
-            label="Operating profit"
-            value={moneyShort(now.operatingProfit)}
-            sub={`H1 2025: ${moneyShort(ly.operatingProfit)} loss`}
-            delta={pctChange(now.operatingProfit, ly.operatingProfit)}
-            deltaTone="good"
-          />
-          <StatTile
-            label="Profit before tax"
-            value={moneyShort(now.pbt)}
-            sub={`H1 2025: ${moneyShort(ly.pbt)}`}
-            delta={pctChange(now.pbt, ly.pbt)}
-          />
-          <StatTile
-            label="Profit after tax"
-            value={moneyShort(now.pat)}
-            sub={`H1 2025: ${moneyShort(ly.pat)} loss`}
-            delta={pctChange(now.pat, ly.pat)}
-            deltaTone="good"
-          />
-        </div>
+    <div className="space-y-7">
+      <SectionTitle kicker="03 — year on year">H1 2026 against H1 2025</SectionTitle>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatTile
+          label="Revenue"
+          value={moneyShort(now.revenue)}
+          sub={`H1 2025: ${moneyShort(ly.revenue)}`}
+          delta={pctChange(now.revenue, ly.revenue)}
+        />
+        <StatTile
+          label="Gross margin"
+          value={pct(now.grossMargin)}
+          sub={`H1 2025: ${pct(ly.grossMargin)}`}
+          delta={now.grossMargin - ly.grossMargin}
+          deltaLabel="pts"
+        />
+        <StatTile
+          label="Operating profit"
+          value={moneyShort(now.operatingProfit)}
+          sub={`H1 2025: ${moneyShort(ly.operatingProfit)} loss`}
+          delta={pctChange(now.operatingProfit, ly.operatingProfit)}
+          deltaTone="good"
+        />
+        <StatTile
+          label="Profit after tax"
+          value={moneyShort(now.pat)}
+          sub={`H1 2025: ${moneyShort(ly.pat)}`}
+          delta={pctChange(now.pat, ly.pat)}
+          deltaTone="good"
+        />
       </div>
 
       <Card
-        title="What moved the result — H1 2025 to H1 2026"
-        hint="The profit before tax bridge. Each bar is the year-on-year change in that line."
+        title="What moved the result"
+        hint="Profit before tax bridge from H1 2025 to H1 2026. Each bar is the year-on-year change in that line."
       >
-        <Waterfall
-          format={money}
+        <WaterfallChart
+          height={320}
           steps={[
-            { name: "H1 2025 profit before tax", value: ly.pbt, type: "total" },
-            { name: "Higher revenue", value: now.revenue - ly.revenue },
-            { name: "Higher direct cost", value: -(now.directCost - ly.directCost) },
-            { name: "Higher overheads", value: -(now.opex - ly.opex) },
-            { name: "Higher finance income", value: now.financeIncome - ly.financeIncome },
-            { name: "H1 2026 profit before tax", value: now.pbt, type: "total" },
+            { name: "H1 2025 PBT", value: ly.pbt, type: "total" },
+            { name: "Revenue", value: now.revenue - ly.revenue },
+            { name: "Direct cost", value: -(now.directCost - ly.directCost) },
+            { name: "Overheads", value: -(now.opex - ly.opex) },
+            { name: "Finance income", value: now.financeIncome - ly.financeIncome },
+            { name: "H1 2026 PBT", value: now.pbt, type: "total" },
           ]}
         />
       </Card>
@@ -101,45 +87,30 @@ export function HalfYearView() {
       <div className="grid gap-5 lg:grid-cols-2">
         <Card
           title="The revenue mix inverted"
-          hint="Share of half-year revenue by service line. Technical works led last year; logistics leads now."
+          hint="Technical works led last year at 53% of billings; logistics leads now at 91%."
         >
-          <MixBars
-            format={moneyShort}
-            rows={[
-              {
-                label: "H1 2025",
-                parts: segNow.map((s) => ({
-                  name: s.name,
-                  value: segLy.find((x) => x.name === s.name)?.revenue ?? 0,
-                  color: SEGMENT_COLOR[s.name],
-                })),
-              },
-              {
-                label: "H1 2026",
-                parts: segNow.map((s) => ({
-                  name: s.name,
-                  value: s.revenue,
-                  color: SEGMENT_COLOR[s.name],
-                })),
-              },
+          <MixChart
+            height={180}
+            data={[
+              { period: "H1 2025", ...Object.fromEntries(segLy.map((s) => [s.name, s.revenue])) },
+              { period: "H1 2026", ...Object.fromEntries(segNow.map((s) => [s.name, s.revenue])) },
             ]}
+            series={segNow.map((s) => ({ key: s.name, name: s.name, color: SEGMENT_COLOR[s.name] }))}
           />
         </Card>
 
-        <Card title="Margins" hint="Measured on each period's own revenue.">
-          <CompareFacets
-            priorLabel="H1 2025"
-            currentLabel="H1 2026"
-            facets={[
-              { metric: "Gross margin", prior: ly.grossMargin, current: now.grossMargin, format: (v) => pct(v) },
-              {
-                metric: "Operating margin",
-                prior: ly.operatingMargin,
-                current: now.operatingMargin,
-                format: (v) => pct(v),
-              },
-              { metric: "Net margin", prior: ly.netMargin, current: now.netMargin, format: (v) => pct(v) },
-            ]}
+        <Card title="Biggest overhead movements" hint="H1 2026 against H1 2025, six largest movements.">
+          <SignedBars
+            height={230}
+            labelWidth={150}
+            positiveLabel="Higher this year"
+            negativeLabel="Lower this year"
+            positiveColor="var(--critical)"
+            negativeColor="var(--series-1)"
+            data={opexMovers}
+            footnote={`Total overheads ${moneyShort(now.opex)} against ${moneyShort(ly.opex)} — ${pctSigned(
+              pctChange(now.opex, ly.opex)
+            )}.`}
           />
         </Card>
       </div>
@@ -204,34 +175,6 @@ export function HalfYearView() {
               pctSigned(pctChange(r.b, r.a)),
             ],
           }))}
-        />
-      </Card>
-
-      <Card title="Overheads — H1 2026 against H1 2025" hint="Ordered by size of movement.">
-        <DataTable
-          caption="General and administrative expenses, half year comparison"
-          columns={[
-            { key: "line", label: "Expense" },
-            { key: "a", label: "H1 2025", align: "right" },
-            { key: "b", label: "H1 2026", align: "right" },
-            { key: "chg", label: "Change", align: "right" },
-          ]}
-          rows={[
-            ...opexRows.map((r) => ({
-              key: r.name,
-              cells: [r.name, money(r.ly), money(r.now), <MoneyDelta key="d" value={r.now - r.ly} />],
-            })),
-            {
-              key: "total",
-              emphasis: true,
-              cells: [
-                "Total overheads",
-                money(ly.opex),
-                money(now.opex),
-                <MoneyDelta key="d" value={now.opex - ly.opex} />,
-              ],
-            },
-          ]}
         />
       </Card>
 

@@ -1,16 +1,15 @@
-import { Callout, Card, DataTable, MoneyDelta, SectionTitle } from "@/components/report/Primitives";
-import { BarList, CompareFacets, MixBars } from "@/components/report/Bars";
+import { Callout, Card, DataTable, MoneyDelta, SectionTitle, StatTile } from "@/components/report/Primitives";
+import { GroupedBars, MarginTrend, MixChart, SignedBars } from "@/components/report/Charts";
 import { SEGMENT_COLOR, pctChange, periods, report, segmentsFor } from "@/lib/report/model";
 import { money, moneyShort, pct, pctSigned } from "@/lib/report/format";
-
-const q1Segs = segmentsFor("Q1 2026");
-const q2Segs = segmentsFor("Q2 2026");
 
 export function QoQView() {
   const q1 = periods.q1_2026;
   const q2 = periods.q2_2026;
+  const q1Segs = segmentsFor("Q1 2026");
+  const q2Segs = segmentsFor("Q2 2026");
 
-  const pnlRows: { key: string; label: string; a: number; b: number; emphasis?: boolean }[] = [
+  const pnlRows = [
     { key: "rev", label: "Revenue", a: q1.revenue, b: q2.revenue },
     { key: "dc", label: "Direct cost", a: q1.directCost, b: q2.directCost },
     { key: "gp", label: "Gross profit", a: q1.grossProfit, b: q2.grossProfit, emphasis: true },
@@ -18,105 +17,119 @@ export function QoQView() {
     { key: "op", label: "Operating result", a: q1.operatingProfit, b: q2.operatingProfit, emphasis: true },
     { key: "fin", label: "Finance income", a: q1.financeIncome, b: q2.financeIncome },
     { key: "pbt", label: "Result before tax", a: q1.pbt, b: q2.pbt, emphasis: true },
-    { key: "tax", label: "Tax and levy", a: q1.tax, b: q2.tax },
     { key: "pat", label: "Result after tax", a: q1.pat, b: q2.pat, emphasis: true },
   ];
 
-  const opexRows = report.opexDetail
-    .slice()
-    .sort((x, y) => Math.abs(y["Q2 2026"] - y["Q1 2026"]) - Math.abs(x["Q2 2026"] - x["Q1 2026"]));
+  const opexMovers = report.opexDetail
+    .map((r) => ({ name: r.name, value: r["Q2 2026"] - r["Q1 2026"] }))
+    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
+    .slice(0, 6);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionTitle kicker="Section 2 — quarter on quarter">
-          Q1 2026 vs Q2 2026 · how the year has run so far
-        </SectionTitle>
-        <p className="max-w-3xl text-[14px] leading-relaxed text-[var(--ink-2)]">
-          Q1 carried the year. {pct(q1.revenue / (q1.revenue + q2.revenue), 0)} of first-half revenue
-          was billed in the three months to March, and the cost base did not fall as fast as the
-          billings did.
-        </p>
+    <div className="space-y-7">
+      <SectionTitle kicker="02 — quarter on quarter">Q1 2026 against Q2 2026</SectionTitle>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatTile
+          label="Revenue"
+          value={moneyShort(q2.revenue)}
+          sub={`Q1: ${moneyShort(q1.revenue)}`}
+          delta={pctChange(q2.revenue, q1.revenue)}
+          deltaTone="bad"
+        />
+        <StatTile
+          label="Gross margin"
+          value={pct(q2.grossMargin)}
+          sub={`Q1: ${pct(q1.grossMargin)}`}
+          delta={q2.grossMargin - q1.grossMargin}
+          deltaTone="bad"
+          deltaLabel="pts"
+        />
+        <StatTile
+          label="Overheads"
+          value={moneyShort(q2.opex)}
+          sub={`Q1: ${moneyShort(q1.opex)}`}
+          delta={pctChange(q2.opex, q1.opex)}
+          deltaTone="good"
+        />
+        <StatTile
+          label="Share of H1 billed in Q1"
+          value={pct(q1.revenue / (q1.revenue + q2.revenue), 0)}
+          sub="the year is heavily front-loaded"
+        />
       </div>
 
-      <Card
-        title="The two quarters side by side"
-        hint="Each metric is scaled to itself so small lines stay readable."
-      >
-        <CompareFacets
-          priorLabel="Q1 2026"
-          currentLabel="Q2 2026"
-          facets={[
-            { metric: "Revenue", prior: q1.revenue, current: q2.revenue, format: moneyShort },
-            { metric: "Direct cost", prior: q1.directCost, current: q2.directCost, format: moneyShort },
-            { metric: "Gross profit", prior: q1.grossProfit, current: q2.grossProfit, format: moneyShort },
-            { metric: "Overheads", prior: q1.opex, current: q2.opex, format: moneyShort },
-            {
-              metric: "Operating result",
-              prior: q1.operatingProfit,
-              current: q2.operatingProfit,
-              format: moneyShort,
-            },
-            { metric: "Result before tax", prior: q1.pbt, current: q2.pbt, format: moneyShort },
+      <Card title="The two quarters side by side" hint="GH¢. Bars below zero are losses.">
+        <GroupedBars
+          height={300}
+          data={[
+            { period: "Revenue", "Q1 2026": q1.revenue, "Q2 2026": q2.revenue },
+            { period: "Direct cost", "Q1 2026": q1.directCost, "Q2 2026": q2.directCost },
+            { period: "Gross profit", "Q1 2026": q1.grossProfit, "Q2 2026": q2.grossProfit },
+            { period: "Overheads", "Q1 2026": q1.opex, "Q2 2026": q2.opex },
+            { period: "Before tax", "Q1 2026": q1.pbt, "Q2 2026": q2.pbt },
+          ]}
+          series={[
+            { key: "Q1 2026", name: "Q1 2026", color: "#c7c6c0" },
+            { key: "Q2 2026", name: "Q2 2026", color: "var(--series-1)" },
           ]}
         />
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Margins" hint="Gross, operating and net margin on each quarter's own revenue.">
-          <CompareFacets
-            priorLabel="Q1 2026"
-            currentLabel="Q2 2026"
-            facets={[
-              { metric: "Gross margin", prior: q1.grossMargin, current: q2.grossMargin, format: (v) => pct(v) },
-              {
-                metric: "Operating margin",
-                prior: q1.operatingMargin,
-                current: q2.operatingMargin,
-                format: (v) => pct(v),
-              },
-              { metric: "Net margin", prior: q1.netMargin, current: q2.netMargin, format: (v) => pct(v) },
+        <Card title="Margins" hint="Measured on each quarter's own revenue.">
+          <MarginTrend
+            height={250}
+            data={[
+              { period: "Q1 2026", gross: q1.grossMargin, operating: q1.operatingMargin, net: q1.netMargin },
+              { period: "Q2 2026", gross: q2.grossMargin, operating: q2.operatingMargin, net: q2.netMargin },
+            ]}
+            series={[
+              { key: "gross", name: "Gross margin", color: "var(--series-1)" },
+              { key: "operating", name: "Operating margin", color: "var(--series-2)" },
+              { key: "net", name: "Net margin", color: "var(--series-3)" },
             ]}
           />
         </Card>
 
-        <Card
-          title="Cash held at each quarter end"
-          hint="Bank and cash balances at the close of the last three reporting dates."
-        >
-          <BarList
-            format={money}
-            labelWidth="6rem"
-            items={report.quarterEndCash.map((c) => ({ name: c.period, value: c.value }))}
+        <Card title="Cash at each quarter end" hint="Bank and cash at the last three reporting dates.">
+          <GroupedBars
+            height={250}
+            data={report.quarterEndCash.map((c) => ({ period: c.period, cash: c.value }))}
+            series={[{ key: "cash", name: "Cash and bank", color: "var(--series-3)" }]}
+            footnote="Cash peaked in March and closed the half lower after related-party settlements."
           />
-          <p className="mt-4 text-[13px] leading-relaxed text-[var(--ink-2)]">
-            Cash peaked at {moneyShort(4994696)} in March and closed the half at{" "}
-            {moneyShort(3058226)} after related-party settlements.
-          </p>
         </Card>
       </div>
 
-      <Card
-        title="What the two quarters sold"
-        hint="Share of each quarter's revenue by service line. The mix inverted between Q1 and Q2."
-      >
-        <MixBars
-          format={moneyShort}
-          rows={[
-            {
-              label: "Q1 2026",
-              parts: q1Segs.map((s) => ({ name: s.name, value: s.revenue, color: SEGMENT_COLOR[s.name] })),
-            },
-            {
-              label: "Q2 2026",
-              parts: q1Segs.map((s) => {
-                const match = q2Segs.find((x) => x.name === s.name);
-                return { name: s.name, value: match?.revenue ?? 0, color: SEGMENT_COLOR[s.name] };
-              }),
-            },
-          ]}
-        />
-      </Card>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card title="The revenue mix inverted" hint="Share of each quarter's billings by service line.">
+          <MixChart
+            height={180}
+            data={[
+              { period: "Q1 2026", ...Object.fromEntries(q1Segs.map((s) => [s.name, s.revenue])) },
+              { period: "Q2 2026", ...Object.fromEntries(q2Segs.map((s) => [s.name, s.revenue])) },
+            ]}
+            series={q1Segs.map((s) => ({ key: s.name, name: s.name, color: SEGMENT_COLOR[s.name] }))}
+          />
+        </Card>
+
+        <Card
+          title="Biggest overhead movements"
+          hint="Q2 against Q1, six largest movements. Bars to the left are reductions."
+        >
+          <SignedBars
+            height={230}
+            labelWidth={150}
+            positiveLabel="Higher in Q2"
+            negativeLabel="Lower in Q2"
+            positiveColor="var(--critical)"
+            negativeColor="var(--series-1)"
+            data={opexMovers}
+            footnote="The fall in other general expenses is a reclassification of Q1 postings, not a cash saving."
+          />
+        </Card>
+      </div>
 
       <Card title="Quarter-on-quarter income statement">
         <DataTable
@@ -140,47 +153,6 @@ export function QoQView() {
             ],
           }))}
         />
-      </Card>
-
-      <Card
-        title="Overheads line by line"
-        hint="Ordered by the size of the movement between quarters."
-      >
-        <DataTable
-          caption="General and administrative expenses, Q1 2026 compared with Q2 2026"
-          columns={[
-            { key: "line", label: "Expense" },
-            { key: "q1", label: "Q1 2026", align: "right" },
-            { key: "q2", label: "Q2 2026", align: "right" },
-            { key: "chg", label: "Change", align: "right" },
-          ]}
-          rows={[
-            ...opexRows.map((r) => ({
-              key: r.name,
-              cells: [
-                r.name,
-                money(r["Q1 2026"]),
-                money(r["Q2 2026"]),
-                <MoneyDelta key="d" value={r["Q2 2026"] - r["Q1 2026"]} />,
-              ],
-            })),
-            {
-              key: "total",
-              emphasis: true,
-              cells: [
-                "Total overheads",
-                money(q1.opex),
-                money(q2.opex),
-                <MoneyDelta key="d" value={q2.opex - q1.opex} />,
-              ],
-            },
-          ]}
-        />
-        <p className="mt-3 text-[12px] leading-relaxed text-[var(--ink-3)]">
-          Other general expenses carry a credit in Q2 — a reclassification of Q1 postings, not a cash
-          saving. Overheads are shown before the Growth &amp; Sustainability Levy, which is presented
-          with tax.
-        </p>
       </Card>
 
       <Callout title="Reading the two quarters" items={report.notes.q1q2} tone="warn" />

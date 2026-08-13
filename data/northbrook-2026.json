@@ -146,6 +146,102 @@
     "levy": { "opening": 93392, "paid": 0, "charged": 92268, "closing": 185660 }
   },
 
+  "budget": {
+    "year": "FY 2026",
+    "basis": "Board-approved FY 2026 budget (North-Brook Budget workbook). The budget is annual; quarterly and half-year comparatives below are the annual budget phased evenly (25% per quarter, 50% per half).",
+    "fy": {
+      "revenue": 84821217,
+      "directCost": 58670457,
+      "opex": 4705746,
+      "financeIncome": 0,
+      "tax": 5889129
+    },
+    "varianceNotes": [
+      "Revenue is GH¢21.71m behind the half-year budget. The budget assumed the Q1 logistics run-rate continued through Q2; billings fell to GH¢3.80m in the quarter.",
+      "Direct cost is GH¢15.24m below budget — it moved with revenue, so the shortfall is a volume miss, not a cost overrun.",
+      "Gross margin came in at 31.9% against a budgeted 30.8%, so pricing and job costing held up. The gap to budget is entirely volume.",
+      "Overheads are GH¢0.97m over the half-year budget, 41% above plan. Foreign exchange losses (GH¢0.52m) and board fees (GH¢0.45m) are the two lines the budget did not carry at this level.",
+      "Profit after tax is GH¢5.22m behind budget. At the current run-rate the FY 2026 budget of GH¢84.82m revenue is not reachable."
+    ]
+  },
+
+  "forecast": {
+    "basis": "Illustrative rolling cash forecast for the twelve months to 30 June 2027, built from the assumptions below. It is derived from H1 2026 actuals and stated run-rates — it is not a management-approved forecast and should be adopted or amended by the board.",
+    "startLabel": "Jul 2026",
+    "months": ["Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26", "Dec 26", "Jan 27", "Feb 27", "Mar 27", "Apr 27", "May 27", "Jun 27"],
+    "assumptions": {
+      "openingCash": 3058226,
+      "monthlyRevenue": { "downside": 1265012, "base": 2400000, "upside": 3450170 },
+      "priorMonthRevenue": 1265012,
+      "directCostRatio": 0.681,
+      "monthlyOverheads": 553200,
+      "collectedInMonth": 0.85,
+      "openingTradeReceivables": 9332240,
+      "receivableReleaseMonths": 6,
+      "quarterlyTaxPayment": 721368,
+      "taxPaymentMonths": [3, 6, 9, 12],
+      "monthlyStatutorySettlement": 500000
+    },
+    "assumptionNotes": [
+      "Opening cash is the 30 June 2026 bank and cash balance of GH¢3.06m.",
+      "Base case bills GH¢2.40m a month — between the Q2 2026 run-rate (GH¢1.27m) and the H1 2026 average (GH¢3.45m). Downside holds the Q2 run-rate; upside holds the H1 average.",
+      "Direct cost is 68.1% of billings, the H1 2026 actual ratio, and is paid in the month incurred.",
+      "Overheads run at GH¢553k a month, the H1 2026 average excluding the reclassification credit.",
+      "85% of billings are collected in month, the balance the following month. The GH¢9.33m of trade receivables held at 30 June is collected evenly over the first six months.",
+      "Tax and levy of GH¢2.89m is settled in four quarterly instalments of GH¢721k.",
+      "Statutory payables are settled at GH¢500k a month — an assumed catch-up plan, not an agreed schedule. GH¢11.59m is outstanding."
+    ]
+  },
+
+  "capitalAllocation": [
+    { "item": "Statutory payable arrears", "amount": 6000000, "timing": "GH¢500k per month over 12 months", "committed": "Assumed catch-up plan", "note": "GH¢11.59m outstanding at 30 June 2026; the plan clears just over half of it." },
+    { "item": "Income tax and levy", "amount": 2885472, "timing": "Four quarterly instalments", "committed": "Statutory obligation", "note": "GH¢2.70m income tax plus GH¢0.19m Growth & Sustainability Levy." },
+    { "item": "Capital expenditure", "amount": 0, "timing": "None scheduled", "committed": "None committed", "note": "No additions to property, plant and equipment in H1 2026. The fleet is 77% depreciated on cost." },
+    { "item": "Debt repayment", "amount": 0, "timing": "n/a", "committed": "No borrowings", "note": "The company carries no interest-bearing debt and paid no interest in H1 2026." },
+    { "item": "Dividends", "amount": 0, "timing": "None declared", "committed": "None", "note": "Retained earnings of GH¢0.91m leave limited distributable reserves." }
+  ],
+
+  "compliance": [
+    { "area": "Income tax", "status": "attention", "detail": "GH¢1.03m charged in H1, GH¢59k paid. Liability closed at GH¢2.70m against GH¢1.73m at 1 January." },
+    { "area": "Growth & Sustainability Levy", "status": "attention", "detail": "GH¢92k charged in H1, nil paid. Cumulative liability GH¢186k." },
+    { "area": "Statutory payables (PAYE, SSNIT, VAT and similar)", "status": "critical", "detail": "GH¢11.59m outstanding, up from GH¢7.78m at 31 December 2025. The single largest obligation on the balance sheet." },
+    { "area": "Prior-year adjustment", "status": "critical", "detail": "GH¢3.28m charged directly to retained earnings in H1 2026. The board should see the reconciliation supporting it before the year-end audit." },
+    { "area": "External audit", "status": "attention", "detail": "No audit fee provided in H1 2026 (FY 2025: GH¢80k). Confirm the engagement and timetable for the FY 2026 audit." },
+    { "area": "Deferred tax", "status": "ok", "detail": "Recognised at GH¢18k, moving with the fixed asset base." },
+    { "area": "Borrowing covenants", "status": "ok", "detail": "No interest-bearing debt at 30 June 2026, so no bank covenants are in force." }
+  ],
+
+  "covenants": [
+    { "metric": "Current ratio", "value": 1.02, "threshold": 1.2, "direction": "min", "format": "times", "note": "Typical bank minimum. Current assets GH¢27.01m against current liabilities GH¢26.42m." },
+    { "metric": "Quick ratio", "value": 0.47, "threshold": 0.8, "direction": "min", "format": "times", "note": "Cash plus trade receivables over current liabilities." },
+    { "metric": "Equity ratio", "value": 0.037, "threshold": 0.15, "direction": "min", "format": "percent", "note": "Equity of GH¢1.01m over total assets of GH¢27.45m." },
+    { "metric": "Gearing (debt to equity)", "value": 0, "threshold": 2, "direction": "max", "format": "times", "note": "No borrowings at the reporting date." },
+    { "metric": "Revenue concentration — top service line", "value": 0.913, "threshold": 0.6, "direction": "max", "format": "percent", "note": "Logistics is 91% of H1 2026 revenue." }
+  ],
+
+  "executive": {
+    "status": "Drafted from the management accounts for board review.",
+    "wins": [
+      "H1 2026 revenue of GH¢20.70m is 97% ahead of H1 2025, and the half closed with a profit after tax of GH¢2.55m against break-even last year.",
+      "Gross margin strengthened to 31.9% from 23.1%, ahead of the 30.8% assumed in the FY 2026 budget — pricing and job costing are holding.",
+      "Cash rose from GH¢0.20m to GH¢3.06m, entirely from operations, as GH¢12.13m of receivables were collected.",
+      "Technical Works re-opened in Q2 with GH¢0.81m of billings at a 23.8% margin, the strongest margin of the three service lines."
+    ],
+    "risks": [
+      "Q2 billings fell to GH¢3.80m from GH¢16.91m in Q1, and the quarter recorded a loss before tax of GH¢0.42m. The Q1 logistics contract volume has not repeated.",
+      "Statutory payables of GH¢11.59m and tax of GH¢2.70m are both growing while only GH¢59k of tax was paid in the half.",
+      "Equity stands at GH¢1.01m — 3.7% of total assets — after a GH¢3.28m prior-year adjustment that needs board explanation.",
+      "91% of half-year revenue came from one service line, and GH¢12.53m is owed by related parties, 92% of it by a single counterparty.",
+      "At the current run-rate the FY 2026 budget of GH¢84.82m is out of reach; a formal re-forecast should be adopted this quarter."
+    ],
+    "market": [
+      "Revenue mix has shifted decisively toward logistics support, which was 10% of H1 2025 revenue and is 91% today. Technical works and manpower have contracted.",
+      "Foreign exchange moved both ways in the half — a GH¢0.52m loss inside overheads against GH¢0.40m of exchange gains in finance income.",
+      "Related-party trading remains the dominant channel on both sides of the balance sheet and should be governed by written terms."
+    ],
+    "notApplicable": "Subscription metrics — ARR, churn and customer acquisition cost — do not apply to North-Brook: revenue is project and contract based, not recurring. The equivalents tracked here are billings by service line, debtor days and revenue concentration."
+  },
+
   "notes": {
     "q2": [
       "Revenue of GH¢3.80m in Q2 is 78% below Q1. The Q1 logistics run-rate did not repeat: logistics billed GH¢2.97m against GH¢15.93m in Q1.",
