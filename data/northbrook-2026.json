@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "company": "North-Brook Limited",
+    "reportTitle": "Board Report — Q2 2026",
+    "periodEnding": "30 June 2026",
+    "currency": "GHS",
+    "sources": [
+      "Management Accounts for the period ended 30 June 2026",
+      "Management Accounts for the period ended 31 March 2026 (Q1 comparatives)"
+    ],
+    "basis": "All figures in Ghana Cedis (GH¢), rounded to the nearest cedi. Q2 figures are derived as the 30 June cumulative position less the 31 March position. General & administrative expenses are stated excluding the Growth & Sustainability Levy, which is presented with tax."
+  },
+
+  "periods": {
+    "Q1 2026": { "label": "Q1 2026", "short": "Q1 26", "ending": "31 March 2026" },
+    "Q2 2026": { "label": "Q2 2026", "short": "Q2 26", "ending": "30 June 2026" },
+    "Q1 2025": { "label": "Q1 2025", "short": "Q1 25", "ending": "31 March 2025" },
+    "Q2 2025": { "label": "Q2 2025", "short": "Q2 25", "ending": "30 June 2025" },
+    "H1 2026": { "label": "H1 2026", "short": "H1 26", "ending": "30 June 2026" },
+    "H1 2025": { "label": "H1 2025", "short": "H1 25", "ending": "30 June 2025" }
+  },
+
+  "pnl": {
+    "Q1 2026": { "revenue": 16905981, "directCost": 10572439, "opex": 2414206, "financeIncome": 187931, "tax": 1455709 },
+    "Q2 2026": { "revenue": 3795037, "directCost": 3520360, "opex": 904994, "financeIncome": 213754, "tax": -318591 },
+    "Q1 2025": { "revenue": 7810217, "directCost": 4465867, "opex": 2399069, "financeIncome": 0, "tax": 0 },
+    "Q2 2025": { "revenue": 2710204, "directCost": 3621528, "opex": 254664, "financeIncome": 322679, "tax": 105873 }
+  },
+
+  "segments": [
+    {
+      "name": "Logistics",
+      "revenue": { "Q1 2026": 15930367, "Q2 2026": 2966029, "H1 2025": 1091960 },
+      "directCost": { "Q1 2026": 9738938, "Q2 2026": 2852953, "H1 2025": 2195232 }
+    },
+    {
+      "name": "Manpower Services",
+      "revenue": { "Q1 2026": 933706, "Q2 2026": 18633, "H1 2025": 3882649 },
+      "directCost": { "Q1 2026": 756511, "Q2 2026": 50054, "H1 2025": 2669393 }
+    },
+    {
+      "name": "Technical Works",
+      "revenue": { "Q1 2026": 41909, "Q2 2026": 810375, "H1 2025": 5545812 },
+      "directCost": { "Q1 2026": 76990, "Q2 2026": 617352, "H1 2025": 3222769 }
+    }
+  ],
+
+  "opexDetail": [
+    { "name": "Business Development & Marketing", "Q1 2026": 520482, "Q2 2026": 342673, "H1 2025": 503100 },
+    { "name": "Salaries & Wages", "Q1 2026": 335192, "Q2 2026": 323637, "H1 2025": 432074 },
+    { "name": "Board Fees", "Q1 2026": 184000, "Q2 2026": 269600, "H1 2025": 457800 },
+    { "name": "Foreign Exchange Loss", "Q1 2026": 430788, "Q2 2026": 87460, "H1 2025": 0 },
+    { "name": "Bank Charges & Interest", "Q1 2026": 188007, "Q2 2026": 73191, "H1 2025": 31439 },
+    { "name": "IT & Communication", "Q1 2026": 10007, "Q2 2026": 35068, "H1 2025": 19322 },
+    { "name": "Depreciation", "Q1 2026": 31238, "Q2 2026": 31237, "H1 2025": 58566 },
+    { "name": "Travel & Support", "Q1 2026": 267527, "Q2 2026": 30673, "H1 2025": 337669 },
+    { "name": "Other Staff Costs", "Q1 2026": 3362, "Q2 2026": 24205, "H1 2025": 3810 },
+    { "name": "Legal, Registration & Consultancy", "Q1 2026": 78806, "Q2 2026": 17962, "H1 2025": 136280 },
+    { "name": "Rent & Utilities", "Q1 2026": 1122, "Q2 2026": 0, "H1 2025": 43500 },
+    { "name": "Office Supplies", "Q1 2026": 0, "Q2 2026": 0, "H1 2025": 19636 },
+    { "name": "Other General Expenses", "Q1 2026": 363675, "Q2 2026": -330712, "H1 2025": 610536 }
+  ],
+
+  "balanceSheet": {
+    "asOf": "30 June 2026",
+    "comparative": "31 December 2025",
+    "lines": [
+      { "name": "Property, Plant & Equipment", "group": "Non-current assets", "jun2026": 439951, "dec2025": 502426 },
+      { "name": "Trade & Other Receivables", "group": "Current assets", "jun2026": 11421196, "dec2025": 23549160 },
+      { "name": "Due from Related Parties", "group": "Current assets", "jun2026": 12529879, "dec2025": 8388191 },
+      { "name": "Cash & Bank", "group": "Current assets", "jun2026": 3058226, "dec2025": 202118 },
+      { "name": "Stated Capital", "group": "Equity", "jun2026": 100000, "dec2025": 100000 },
+      { "name": "Retained Earnings", "group": "Equity", "jun2026": 913750, "dec2025": 1641363 },
+      { "name": "Deferred Tax", "group": "Non-current liabilities", "jun2026": 18022, "dec2025": 3186 },
+      { "name": "Trade & Other Payables", "group": "Current liabilities", "jun2026": 14389291, "dec2025": 14992735 },
+      { "name": "Taxation", "group": "Current liabilities", "jun2026": 2699812, "dec2025": 1728896 },
+      { "name": "Due to Related Parties", "group": "Current liabilities", "jun2026": 9328378, "dec2025": 14175716 }
+    ],
+    "receivablesSplit": {
+      "Trade Receivables": { "jun2026": 9332240, "dec2025": 21624255 },
+      "Other Receivables": { "jun2026": 2088955, "dec2025": 1924906 }
+    },
+    "payablesSplit": {
+      "Trade Payables": { "jun2026": 2800734, "dec2025": 7208545 },
+      "Statutory Payables": { "jun2026": 11588557, "dec2025": 7784190 }
+    },
+    "liquidityYoY": {
+      "note": "Asset-side comparatives at 30 June 2025. The equity comparative in the June 2025 column of the management pack does not balance and is therefore excluded.",
+      "Cash & Bank": { "jun2026": 3058226, "jun2025": 399477 },
+      "Trade & Other Receivables": { "jun2026": 11421196, "jun2025": 911978 },
+      "Due from Related Parties": { "jun2026": 12529879, "jun2025": 1717798 }
+    }
+  },
+
+  "equityMovement": [
+    { "name": "Balance at 1 January 2026", "value": 1741363, "type": "total" },
+    { "name": "Profit after tax — H1 2026", "value": 2553587, "type": "delta" },
+    { "name": "Prior-year adjustment", "value": -3281201, "type": "delta" },
+    { "name": "Balance at 30 June 2026", "value": 1013750, "type": "total" }
+  ],
+
+  "cashFlow": {
+    "period": "H1 2026",
+    "opening": 202118,
+    "closing": 3058226,
+    "items": [
+      { "name": "Profit before tax", "value": 3690704, "group": "Trading" },
+      { "name": "Depreciation", "value": 62475, "group": "Trading" },
+      { "name": "Exchange difference", "value": 116563, "group": "Trading" },
+      { "name": "Tax paid", "value": -56530, "group": "Trading" },
+      { "name": "Prior-year adjustment", "value": -3673123, "group": "Trading" },
+      { "name": "Trade receivables", "value": 12127965, "group": "Working capital" },
+      { "name": "Due from related parties", "value": -4141688, "group": "Working capital" },
+      { "name": "Trade payables", "value": -422919, "group": "Working capital" },
+      { "name": "Due to related parties", "value": -4847338, "group": "Working capital" }
+    ],
+    "investing": 0,
+    "financing": 0
+  },
+
+  "relatedParties": {
+    "dueFrom": [
+      { "name": "Macwest", "value": 11491355 },
+      { "name": "Vertex", "value": 611318 },
+      { "name": "Infini", "value": 300641 },
+      { "name": "Powertech", "value": 126565 }
+    ],
+    "dueTo": [
+      { "name": "Cypress", "value": 6833088 },
+      { "name": "Buckle & Grits Ltd", "value": 1556055 },
+      { "name": "Macwest", "value": 873063 },
+      { "name": "Vertex Ridge Ltd", "value": 106671 },
+      { "name": "Director", "value": -40500 }
+    ]
+  },
+
+  "quarterEndCash": [
+    { "period": "Dec 2025", "value": 202118 },
+    { "period": "Mar 2026", "value": 4994696 },
+    { "period": "Jun 2026", "value": 3058226 }
+  ],
+
+  "tax": {
+    "currentTax": { "opening": 1728896, "paid": -59098, "charged": 1030013, "closing": 2699812 },
+    "deferredTax": { "opening": 3186, "paid": 0, "charged": 14836, "closing": 18022 },
+    "levy": { "opening": 93392, "paid": 0, "charged": 92268, "closing": 185660 }
+  },
+
+  "notes": {
+    "q2": [
+      "Revenue of GH¢3.80m in Q2 is 78% below Q1. The Q1 logistics run-rate did not repeat: logistics billed GH¢2.97m against GH¢15.93m in Q1.",
+      "Technical Works returned in the quarter — GH¢0.81m of revenue against GH¢0.04m in Q1 — at a 23.8% gross margin, the strongest margin of the three service lines.",
+      "Gross margin compressed to 7.2% (Q1: 37.5%). Logistics returned only GH¢113k of gross profit on GH¢2.97m of billings, and Manpower ran at a gross loss.",
+      "Q2 still improved on Q2 2025, which recorded a gross loss of GH¢0.91m and a loss before tax of GH¢0.84m.",
+      "The quarter closed with a loss before tax of GH¢0.42m; a net tax credit of GH¢0.32m limited the after-tax loss to GH¢0.10m."
+    ],
+    "q1q2": [
+      "Revenue is heavily front-loaded: 82% of H1 revenue was billed in Q1.",
+      "Direct cost fell only 67% while revenue fell 78%, so the cost base did not scale down with activity.",
+      "Overheads dropped to GH¢0.90m from GH¢2.41m, but GH¢0.33m of that fall is a credit reclassification within other general expenses rather than a cash saving.",
+      "Cash peaked at GH¢4.99m in March and closed June at GH¢3.06m as related-party balances were settled."
+    ],
+    "h1": [
+      "H1 revenue of GH¢20.70m is 97% ahead of H1 2025 (GH¢10.52m).",
+      "The revenue mix inverted: logistics moved from 10% of H1 2025 revenue to 91% of H1 2026; technical works fell from 53% to 4%.",
+      "Gross margin improved to 31.9% from 23.1%, and the business moved from an operating loss of GH¢0.22m to an operating profit of GH¢3.29m.",
+      "Overheads rose 25% to GH¢3.32m, driven by salaries (+GH¢0.23m), business development (+GH¢0.36m) and a GH¢0.52m foreign exchange loss.",
+      "Profit after tax of GH¢2.55m compares with a break-even H1 2025 (loss of GH¢3.9k)."
+    ],
+    "position": [
+      "Total assets fell to GH¢27.45m from GH¢32.64m at 31 December 2025 as trade receivables converted to cash and related-party settlements were made.",
+      "Cash rose fifteen-fold to GH¢3.06m; the entire H1 inflow of GH¢2.86m came from operations.",
+      "Equity closed at GH¢1.01m: H1 profit of GH¢2.55m was more than offset by a GH¢3.28m prior-year adjustment to retained earnings.",
+      "The current ratio is 1.02 — current assets of GH¢27.01m against current liabilities of GH¢26.42m. Liquidity remains tight.",
+      "Statutory payables of GH¢11.59m and a tax liability of GH¢2.70m are the largest obligations and both grew over the half.",
+      "Related-party exposure is a net receivable of GH¢3.20m: GH¢12.53m due from (86% Macwest) against GH¢9.33m due to (73% Cypress)."
+    ]
+  }
+}

@@ -1,216 +1,127 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: #f8fafc;
-    --foreground: #0f172a;
+/* ──────────────────────────────────────────────────────────────
+   North-Brook board report — design tokens
+   Chart colours are the validated categorical slots (blue / orange /
+   aqua): all-pairs CVD ΔE 9.2, normal-vision ΔE 24.0 on a white surface.
+   Every chart also ships a legend + table view, which is the relief for
+   aqua sitting below 3:1 against the surface.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
 
-    --navy: #1B3A5C;
-    --navy-light: #2a5080;
-    --emerald: #059669;
-    --blue: #2563eb;
-    --purple: #7c3aed;
-    --amber: #d97706;
-    --red: #dc2626;
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-300: #cbd5e1;
-    --slate-400: #94a3b8;
-    --slate-500: #64748b;
-    --slate-600: #475569;
-    --slate-700: #334155;
-    --slate-800: #1e293b;
-    --slate-900: #0f172a;
-  }
+  --page: #f7f7f5;
+  --surface: #ffffff;
+  --surface-sunken: #f4f4f1;
+
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #898781;
+
+  --grid: #e9e8e3;
+  --axis: #c3c2b7;
+  --hairline: rgba(11, 11, 11, 0.1);
+
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+
+  --good: #0ca30c;
+  --good-text: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+
+  --brand: #12324f;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv01", "ss01";
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: var(--slate-100); }
-::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--slate-400); }
-
-/* ── Animations ── */
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.35s ease-out forwards;
-    opacity: 0;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.4s ease-out forwards;
-    opacity: 0;
-  }
-
-  @keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.97); }
-    to   { opacity: 1; transform: scale(1); }
-  }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--axis);
+  border-radius: 6px;
 }
 
-/* ── Focus ── */
 *:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--series-1);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* ── Stat Card ── */
-.stat-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid var(--slate-200);
-  background: #ffffff;
-  padding: 20px;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .rise {
+    animation: rise 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
-
-.card-hover {
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px rgb(0 0 0 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.06);
-}
-
-/* ── Sidebar ── */
-.sidebar-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  color: var(--slate-600);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background 0.15s, color 0.15s;
-  width: 100%;
-  text-align: left;
-}
-.sidebar-item:hover {
-  background: var(--slate-100);
-  color: var(--slate-900);
-}
-.sidebar-item.active {
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-.sidebar-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-50%);
-  width: 3px; height: 22px;
-  background: #2563eb;
-  border-radius: 0 3px 3px 0;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* ── Badges ── */
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
-.badge-success { background: #ecfdf5; color: #065f46; }
-.badge-warning { background: #fffbeb; color: #92400e; }
-.badge-danger  { background: #fef2f2; color: #991b1b; }
-.badge-info    { background: #eff6ff; color: #1e40af; }
-.badge-neutral { background: var(--slate-100); color: var(--slate-700); }
-
-/* ── KPI Chip ── */
-.kpi-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px; border-radius: 999px;
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+/* Recharts chrome — hairline grid, no dashes, recessive axes */
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: var(--axis);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
+.recharts-surface {
+  overflow: visible;
 }
 
-/* ── Progress bar ── */
-.progress-track { height: 6px; width: 100%; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
-.progress-fill  { height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(.4,0,.2,1); }
-
-/* ── Table ── */
-.tbl {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-.tbl thead {
-  background: var(--slate-50);
-  border-bottom: 1px solid var(--slate-200);
-}
-.tbl th {
-  color: var(--slate-500);
-  font-weight: 600;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 10px 16px;
-  /* No text-align here — let utility classes control alignment per column */
-  white-space: nowrap;
-  vertical-align: middle;
-}
-.tbl td {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--slate-100);
-  color: var(--slate-700);
-  vertical-align: middle;
-}
-.tbl tbody tr:last-child td { border-bottom: none; }
-.tbl tbody tr:hover td { background: #f8fafc; }
-.tbl-accent td {
-  background: var(--slate-50);
-  font-weight: 600;
-  color: var(--slate-900);
-  border-top: 1px solid var(--slate-200);
-  border-bottom: none;
-}
-
-/* ── Input Search ── */
-.input-search { display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--slate-200); background: var(--slate-50); padding: 8px 12px; transition: all 0.15s; }
-.input-search:focus-within { background: white; border-color: #93c5fd; box-shadow: 0 0 0 3px #bfdbfe50; }
-.input-search input { background: transparent; font-size: 0.875rem; color: var(--slate-700); outline: none; width: 100%; }
-.input-search input::placeholder { color: var(--slate-400); }
-
-/* ── Section header ── */
-.section-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-400); }
-
-/* ── Insight card ── */
-.insight-card { border-radius: 12px; border: 1px solid var(--slate-200); background: white; padding: 16px 20px; }
-.insight-card-warn   { background: #fffbeb; border-color: #fde68a; }
-.insight-card-good   { background: #f0fdf4; border-color: #bbf7d0; }
-.insight-card-danger { background: #fef2f2; border-color: #fecaca; }
-.insight-card-info   { background: #eff6ff; border-color: #bfdbfe; }
-
-/* ── Gauge wrapper ── */
-.ratio-gauge-card {
-  border-radius: 14px;
-  border: 1px solid var(--slate-200);
-  background: white;
-  padding: 18px 20px;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.04);
-}
-
-/* ── Print styles ── */
 @media print {
-  nav, .sidebar-item, button { display: none !important; }
-  body { background: white !important; }
-  .rounded-2xl, .rounded-xl { border-radius: 0 !important; }
-  .shadow-sm, .shadow-md { box-shadow: none !important; }
-  main { overflow: visible !important; }
-  .space-y-6 > * { page-break-inside: avoid; }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    display: block !important;
+    break-inside: avoid;
+  }
 }
