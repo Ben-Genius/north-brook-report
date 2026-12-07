@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import {
   Bar,
   BarChart,
@@ -33,6 +33,20 @@ const AXIS = "var(--axis)";
 const GRID = "var(--grid)";
 
 const axisTick = { fill: INK3, fontSize: 12 };
+
+/** True below the `sm` breakpoint — used to re-angle crowded category axes on phones. */
+const NARROW_QUERY = "(max-width: 639px)";
+function useNarrow() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(NARROW_QUERY);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(NARROW_QUERY).matches,
+    () => false,
+  );
+}
 
 function TooltipBox({ title, rows }: { title: string; rows: { label: string; value: string; color?: string }[] }) {
   return (
@@ -194,6 +208,8 @@ export function HorizontalBars({
   data,
   height = 220,
   format = money,
+  axisFormat = axisMoney,
+  domain,
   labelWidth = 140,
   footnote,
   legend,
@@ -201,6 +217,9 @@ export function HorizontalBars({
   data: { name: string; value: number; color: string }[];
   height?: number;
   format?: (v: number) => string;
+  /** Tick formatter for the value axis — defaults to money; pass a % formatter for ratios. */
+  axisFormat?: (v: number) => string;
+  domain?: [number, number];
   labelWidth?: number;
   footnote?: string;
   legend?: { name: string; color: string }[];
@@ -210,7 +229,14 @@ export function HorizontalBars({
       <ResponsiveContainer>
         <BarChart data={data} layout="vertical" margin={{ top: 4, right: 56, bottom: 4, left: 0 }}>
           <CartesianGrid stroke={GRID} strokeDasharray="0" horizontal={false} />
-          <XAxis type="number" tick={axisTick} tickLine={false} stroke={AXIS} tickFormatter={axisMoney} />
+          <XAxis
+            type="number"
+            tick={axisTick}
+            tickLine={false}
+            stroke={AXIS}
+            tickFormatter={axisFormat}
+            domain={domain ?? ["auto", "auto"]}
+          />
           <YAxis
             type="category"
             dataKey="name"
@@ -249,10 +275,12 @@ export function WaterfallChart({
   height?: number;
   format?: (v: number) => string;
 }) {
+  // Each bar floats between its start and end level, so steps and subtotals that
+  // cross zero are drawn where they really sit (a stacked invisible base cannot do this).
+  const narrow = useNarrow();
   const rows: {
     period: string;
-    base: number;
-    delta: number;
+    range: [number, number];
     value: number;
     isTotal: boolean;
     color: string;
@@ -265,8 +293,7 @@ export function WaterfallChart({
     running = end;
     rows.push({
       period: s.name,
-      base: Math.min(start, end),
-      delta: Math.abs(end - start),
+      range: [Math.min(start, end), Math.max(start, end)],
       value: s.value,
       isTotal,
       color: isTotal ? "var(--ink)" : s.value >= 0 ? "var(--series-1)" : "var(--critical)",
@@ -284,7 +311,7 @@ export function WaterfallChart({
       ]}
     >
       <ResponsiveContainer>
-        <BarChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -6 }} stackOffset="sign">
+        <BarChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -6 }}>
           <CartesianGrid stroke={GRID} strokeDasharray="0" vertical={false} />
           <XAxis
             dataKey="period"
@@ -292,9 +319,9 @@ export function WaterfallChart({
             tickLine={false}
             stroke={AXIS}
             interval={0}
-            angle={-18}
+            angle={narrow ? -55 : -18}
             textAnchor="end"
-            height={62}
+            height={narrow ? 86 : 62}
           />
           <YAxis tick={axisTick} tickLine={false} axisLine={false} width={54} tickFormatter={axisMoney} />
           <ReferenceLine y={0} stroke={AXIS} />
@@ -317,8 +344,7 @@ export function WaterfallChart({
               );
             }}
           />
-          <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
-          <Bar dataKey="delta" stackId="w" radius={[4, 4, 0, 0]} maxBarSize={56}>
+          <Bar dataKey="range" radius={3} maxBarSize={56}>
             {data.map((d) => (
               <Cell key={d.period} fill={d.color} />
             ))}

@@ -27,7 +27,7 @@ export function QoQView() {
 
   return (
     <div className="space-y-7">
-      <SectionTitle kicker="02 — quarter on quarter">Q1 2026 against Q2 2026</SectionTitle>
+      <SectionTitle kicker="02 · Quarter on quarter">Q1 2026 against Q2 2026</SectionTitle>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile

@@ -16,11 +16,17 @@
 
   --ink: #0b0b0b;
   --ink-2: #52514e;
-  --ink-3: #898781;
+  /* 5.05:1 on --page, 5.42:1 on --surface (was #898781 at 3.35:1 / 3.59:1) */
+  --ink-3: #6b6a65;
 
   --grid: #e9e8e3;
   --axis: #c3c2b7;
   --hairline: rgba(11, 11, 11, 0.1);
+  --fill: rgba(11, 11, 11, 0.045);
+  --fill-strong: rgba(11, 11, 11, 0.075);
+
+  /* Height of the sticky header, so in-page jumps land below it */
+  --header-offset: 132px;
 
   --series-1: #2a78d6;
   --series-2: #eb6834;
@@ -66,6 +72,16 @@ body {
   border-radius: 6px;
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --header-offset: 72px;
+  }
+}
+
+[data-anchor] {
+  scroll-margin-top: calc(var(--header-offset) + 12px);
+}
+
 *:focus-visible {
   outline: 2px solid var(--series-1);
   outline-offset: 2px;
@@ -75,6 +91,22 @@ body {
 @layer utilities {
   .tnum {
     font-variant-numeric: tabular-nums;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Soft fade at both ends of a horizontal scroller, so clipped chips read as "more" */
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+  .glass-bar {
+    background: rgba(247, 247, 245, 0.82);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
   }
   .rise {
     animation: rise 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;

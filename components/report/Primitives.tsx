@@ -14,6 +14,7 @@ export function Card({
 }) {
   return (
     <section
+      data-anchor={title}
       className={`rounded-2xl border bg-[var(--surface)] p-5 sm:p-6 print-block ${className}`}
       style={{ borderColor: "var(--hairline)" }}
     >
@@ -28,15 +29,22 @@ export function Card({
   );
 }
 
-export function SectionTitle({ children, kicker }: { children: ReactNode; kicker?: string }) {
+/** Page-level large title. `anchor` adds it to the "On this page" jump bar. */
+export function SectionTitle({
+  children,
+  kicker,
+  anchor,
+}: {
+  children: ReactNode;
+  kicker?: string;
+  anchor?: string;
+}) {
   return (
-    <div className="mb-4 mt-2">
-      {kicker && (
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-3)]">
-          {kicker}
-        </p>
-      )}
-      <h2 className="text-[19px] font-semibold tracking-[-0.02em] text-[var(--ink)]">{children}</h2>
+    <div data-anchor={anchor} className="mb-6 mt-1">
+      {kicker && <p className="mb-1.5 text-[13px] font-medium text-[var(--ink-3)]">{kicker}</p>}
+      <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--ink)] sm:text-[32px]">
+        {children}
+      </h2>
     </div>
   );
 }
@@ -109,9 +117,7 @@ export function StatTile({
             style={{ background: accent }}
           />
         )}
-        <p className="text-[12px] font-medium uppercase tracking-[0.09em] text-[var(--ink-3)]">
-          {label}
-        </p>
+        <p className="text-[13px] font-medium text-[var(--ink-2)]">{label}</p>
       </div>
       <p className="mt-2 text-[26px] font-semibold leading-none tracking-[-0.03em] text-[var(--ink)] sm:text-[30px]">
         {value}
@@ -137,6 +143,7 @@ export function Callout({
     tone === "warn" ? "var(--warning)" : tone === "bad" ? "var(--critical)" : "var(--series-1)";
   return (
     <section
+      data-anchor={title}
       className="rounded-2xl border bg-[var(--surface)] p-5 sm:p-6 print-block"
       style={{ borderColor: "var(--hairline)", borderLeft: `3px solid ${border}` }}
     >
@@ -180,9 +187,9 @@ export function DataTable({
                 key={c.key}
                 scope="col"
                 style={{ width: c.width, borderColor: "var(--grid)" }}
-                className={`border-b px-2 pb-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[var(--ink-3)] ${
-                  c.align === "right" ? "text-right" : "text-left"
-                }`}
+                className={`border-b bg-[var(--surface)] px-2 pb-2 text-[12px] font-medium text-[var(--ink-3)] ${
+                  c.align === "right" ? "whitespace-nowrap text-right" : "text-left"
+                } ${c === columns[0] ? "sticky left-0 z-[1]" : ""}`}
               >
                 {c.label}
               </th>
@@ -195,7 +202,9 @@ export function DataTable({
               {r.cells.map((cell, i) => (
                 <td
                   key={columns[i]?.key ?? i}
-                  className={`px-2 py-2.5 tnum ${columns[i]?.align === "right" ? "text-right" : "text-left"} ${
+                  className={`px-2 py-2.5 tnum ${
+                    columns[i]?.align === "right" ? "whitespace-nowrap text-right" : "text-left"
+                  } ${i === 0 ? "sticky left-0 z-[1] min-w-[132px] bg-[var(--surface)]" : ""} ${
                     r.emphasis ? "font-semibold text-[var(--ink)]" : "text-[var(--ink-2)]"
                   } ${r.muted ? "text-[var(--ink-3)]" : ""}`}
                 >

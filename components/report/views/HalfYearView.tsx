@@ -35,7 +35,7 @@ export function HalfYearView() {
 
   return (
     <div className="space-y-7">
-      <SectionTitle kicker="03 — year on year">H1 2026 against H1 2025</SectionTitle>
+      <SectionTitle kicker="03 · Year on year">H1 2026 against H1 2025</SectionTitle>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile

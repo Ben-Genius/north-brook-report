@@ -40,7 +40,7 @@ export function StatementsView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="04 — the core statements">
+        <SectionTitle kicker="04 · The core statements">
           Income statement, balance sheet and cash flow
         </SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

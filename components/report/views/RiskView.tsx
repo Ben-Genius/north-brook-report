@@ -44,7 +44,7 @@ export function RiskView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="05 — risk & compliance">
+        <SectionTitle kicker="05 · Risk & compliance" anchor="Risk & compliance">
           Tax, legal, covenants and concentration
         </SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -165,6 +165,8 @@ export function RiskView() {
             height={230}
             labelWidth={168}
             format={(v) => pct(v)}
+            axisFormat={(v) => pct(v, 0)}
+            domain={[0, 1]}
             data={concentration.map((c) => ({
               name: c.name,
               value: c.value,

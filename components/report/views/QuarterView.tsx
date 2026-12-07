@@ -10,7 +10,7 @@ export function QuarterView() {
 
   return (
     <div className="space-y-7">
-      <SectionTitle kicker="01 — the quarter">Q2 2026 · 1 April to 30 June 2026</SectionTitle>
+      <SectionTitle kicker="01 · The quarter">Q2 2026 · 1 April to 30 June 2026</SectionTitle>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile

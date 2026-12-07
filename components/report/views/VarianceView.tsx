@@ -31,7 +31,7 @@ export function VarianceView() {
   return (
     <div className="space-y-8">
       <div>
-        <SectionTitle kicker="05 — variance analysis">
+        <SectionTitle kicker="05 · Variance analysis" anchor="Budget vs actual">
           Budget versus actual, and forecast versus actual
         </SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
