@@ -23,7 +23,7 @@ export function CashPositionView() {
   return (
     <div className="space-y-8">
       <SectionTitle
-        kicker="04 · Cash & risk"
+        kicker="03 · Cash & risk"
         anchor="Cash & risk"
         lead="Where the cash went in the nine months, how liquid the balance sheet is, and who owes the company money."
       >

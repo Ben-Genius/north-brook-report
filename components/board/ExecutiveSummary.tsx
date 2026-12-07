@@ -210,7 +210,7 @@ export function ExecutiveSummary() {
             ]}
           >
             Nine-month revenue is only {m(a.revenue - h.revenue)} above the half year, and logistics revenue is lower at nine months
-            than at six. The half year appears to have been revised after the June accounts were issued; see “Since June”.
+            than at six. The half year appears to have been revised after the June accounts were issued.
           </KeyMessage>
         </div>
       </section>

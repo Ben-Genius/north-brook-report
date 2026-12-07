@@ -6,14 +6,12 @@ import { Printer } from "lucide-react";
 import { ExecutiveSummary } from "@/components/board/ExecutiveSummary";
 import { PerformanceView } from "@/components/board/PerformanceView";
 import { CashPositionView } from "@/components/board/CashPositionView";
-import { SinceJuneView } from "@/components/board/SinceJuneView";
 import { DetailView } from "@/components/board/DetailView";
 import { q3 } from "@/lib/report/q3";
 
 const SECTIONS = [
   { id: "summary", label: "Summary", caption: "The nine months in four numbers" },
   { id: "yoy", label: "Year on year", caption: "30 Sep 2026 vs 30 Sep 2025" },
-  { id: "june", label: "Since June", caption: "30 Sep 2026 vs 30 Jun 2026" },
   { id: "cash", label: "Cash & risk", caption: "Cash flow · liquidity · related parties" },
   { id: "detail", label: "Statements", caption: "Full statements (appendix)" },
 ] as const;
@@ -169,7 +167,6 @@ export function BoardShell() {
             <div className="space-y-16">
               <ExecutiveSummary />
               <PerformanceView />
-              <SinceJuneView />
               <CashPositionView />
               <DetailView />
             </div>
@@ -177,7 +174,6 @@ export function BoardShell() {
             <>
               {section === "summary" && <ExecutiveSummary />}
               {section === "yoy" && <PerformanceView />}
-              {section === "june" && <SinceJuneView />}
               {section === "cash" && <CashPositionView />}
               {section === "detail" && <DetailView />}
             </>

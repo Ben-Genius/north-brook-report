@@ -18,7 +18,7 @@ export function DetailView() {
 
   return (
     <div className="space-y-8">
-      <SectionTitle kicker="05 · Statements" anchor="Statements" lead="The statements in full. Unaudited management accounts.">
+      <SectionTitle kicker="04 · Statements" anchor="Statements" lead="The statements in full. Unaudited management accounts.">
         Appendix: the statements
       </SectionTitle>
 
