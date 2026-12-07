@@ -2,15 +2,15 @@ const int = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
 
 /** GH¢ 3,795,037 — full precision, for tables and tooltips. */
 export const money = (v: number): string =>
-  `${v < 0 ? "−" : ""}GH¢ ${int.format(Math.abs(Math.round(v)))}`;
+  `${v < 0 ? "−" : ""}GH¢\u00a0${int.format(Math.abs(Math.round(v)))}`;
 
 /** GH¢ 3.80m — for stat tiles and labels. */
 export const moneyShort = (v: number): string => {
   const abs = Math.abs(v);
   const sign = v < 0 ? "−" : "";
-  if (abs >= 1_000_000) return `${sign}GH¢ ${(abs / 1_000_000).toFixed(2)}m`;
-  if (abs >= 1_000) return `${sign}GH¢ ${(abs / 1_000).toFixed(0)}k`;
-  return `${sign}GH¢ ${int.format(Math.round(abs))}`;
+  if (abs >= 1_000_000) return `${sign}GH¢\u00a0${(abs / 1_000_000).toFixed(2)}m`;
+  if (abs >= 1_000) return `${sign}GH¢\u00a0${(abs / 1_000).toFixed(0)}k`;
+  return `${sign}GH¢\u00a0${int.format(Math.round(abs))}`;
 };
 
 /** 3.80m — axis ticks, no currency prefix (the axis title carries the unit). */

@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "company": "North-Brook Limited",
+    "reportTitle": "Board Report — Q3 2026",
+    "periodEnding": "30 September 2026",
+    "basis": "Unaudited management accounts. All figures in Ghana Cedis (GH¢), rounded to the nearest cedi. Subtotals are as stated in the management accounts. 30 June 2026 figures are as reported in the June 2026 management accounts.",
+    "sources": [
+      "North-Brook Management Accounts for the period ended 30 September 2026 (30 Sep 2026 vs 30 Sep 2025)",
+      "North-Brook Management Accounts for the period ended 30 September 2026 (vs 31 December 2025) — cash flow",
+      "North-Brook Management Accounts for the period ended 30 June 2026 (30 June 2026 comparatives)"
+    ]
+  },
+  "columns": {
+    "sep26": { "pnl": "9M to 30 Sep 2026", "bs": "30 Sep 2026", "short": "Sep 26" },
+    "sep25": { "pnl": "9M to 30 Sep 2025", "bs": "30 Sep 2025", "short": "Sep 25" },
+    "jun26": { "pnl": "H1 to 30 Jun 2026", "bs": "30 Jun 2026", "short": "Jun 26" }
+  },
+  "pnl": {
+    "sep26": {
+      "revenue": 20772045,
+      "directCost": 17495369,
+      "grossProfit": 3276676,
+      "opex": 4229740,
+      "operatingProfit": -953065,
+      "financeIncome": 938786,
+      "pbt": -14278,
+      "tax": -8386,
+      "pat": -5892
+    },
+    "sep25": {
+      "revenue": 36578221,
+      "directCost": 27899022,
+      "grossProfit": 8679200,
+      "opex": 3550975,
+      "operatingProfit": 5128225,
+      "financeIncome": 57893,
+      "pbt": 5186118,
+      "tax": 1402333,
+      "pat": 3783785
+    },
+    "jun26": {
+      "revenue": 20701018,
+      "directCost": 14092799,
+      "grossProfit": 6608219,
+      "opex": 3319200,
+      "operatingProfit": 3289019,
+      "financeIncome": 401685,
+      "pbt": 3690704,
+      "tax": 1137118,
+      "pat": 2553586
+    }
+  },
+  "segments": [
+    {
+      "name": "Logistics",
+      "revenue": { "sep26": 16755131, "sep25": 25037424, "jun26": 18896396 },
+      "directCost": { "sep26": 14951277, "sep25": 19391313, "jun26": 12591891 }
+    },
+    {
+      "name": "Manpower Services",
+      "revenue": { "sep26": 2458886, "sep25": 4999987, "jun26": 952339 },
+      "directCost": { "sep26": 2204154, "sep25": 4283295, "jun26": 806565 }
+    },
+    {
+      "name": "Technical Works",
+      "revenue": { "sep26": 1558028, "sep25": 6540811, "jun26": 852284 },
+      "directCost": { "sep26": 339938, "sep25": 4224414, "jun26": 694342 }
+    }
+  ],
+  "opex": [
+    { "name": "Foreign exchange loss", "sep26": 649989, "sep25": 8209 },
+    { "name": "Salaries and wages", "sep26": 731425, "sep25": 719046 },
+    { "name": "Business development & marketing", "sep26": 662190, "sep25": 617871 },
+    { "name": "Board fees", "sep26": 514200, "sep25": 550600 },
+    { "name": "Shared services cost", "sep26": 407516, "sep25": 0 },
+    { "name": "Travel & support", "sep26": 365324, "sep25": 31719 },
+    { "name": "Bank charges and interest", "sep26": 361150, "sep25": 37594 },
+    { "name": "Audit fees", "sep26": 127200, "sep25": 80000 },
+    { "name": "Legal, registration & consultancy", "sep26": 106918, "sep25": 288963 },
+    { "name": "Depreciation", "sep26": 93713, "sep25": 79326 },
+    { "name": "Corporate social responsibility", "sep26": 60000, "sep25": 0 },
+    { "name": "Other staff related expenses", "sep26": 55629, "sep25": 19750 },
+    { "name": "IT & communication", "sep26": 34149, "sep25": 32166 },
+    { "name": "Other general expenses", "sep26": 17283, "sep25": 534903 },
+    { "name": "Fines and penalties", "sep26": 15844, "sep25": 0 },
+    { "name": "Miscellaneous", "sep26": 11969, "sep25": 0 },
+    { "name": "Office supplies", "sep26": 10330, "sep25": 24284 },
+    { "name": "Rent and utilities", "sep26": 4872, "sep25": 56225 },
+    { "name": "Repairs and maintenance", "sep26": 40, "sep25": 7995 },
+    { "name": "Accommodation", "sep26": 0, "sep25": 462324 }
+  ],
+  "balanceSheet": [
+    { "name": "Property, plant & equipment", "group": "assets", "sep26": 394259, "jun26": 439951, "sep25": 482000 },
+    { "name": "Deferred tax asset", "group": "assets", "sep26": 5200, "jun26": 0, "sep25": 0 },
+    { "name": "Trade & other receivables", "group": "assets", "sep26": 12366852, "jun26": 11421196, "sep25": 26509210 },
+    { "name": "Due from related parties", "group": "assets", "sep26": 13510030, "jun26": 12529879, "sep25": 2314936 },
+    { "name": "Cash & bank", "group": "assets", "sep26": 685132, "jun26": 3058226, "sep25": 409382 },
+    { "name": "Trade & other payables", "group": "liabilities", "sep26": 14803454, "jun26": 14389291, "sep25": 9260931 },
+    { "name": "Taxation", "group": "liabilities", "sep26": 187347, "jun26": 2699812, "sep25": 1277239 },
+    { "name": "Due to related parties", "group": "liabilities", "sep26": 9030499, "jun26": 9328378, "sep25": 14619772 },
+    { "name": "Deferred tax liability", "group": "liabilities", "sep26": 0, "jun26": 18022, "sep25": 1152 },
+    { "name": "Stated capital", "group": "equity", "sep26": 100000, "jun26": 100000, "sep25": 100000 },
+    { "name": "Retained earnings", "group": "equity", "sep26": 2840174, "jun26": 913750, "sep25": 4456433 }
+  ],
+  "balanceTotals": {
+    "sep26": { "currentAssets": 26562015, "totalAssets": 26961474, "currentLiabilities": 24021300, "equity": 2940174 },
+    "jun26": { "currentAssets": 27009301, "totalAssets": 27449252, "currentLiabilities": 26417481, "equity": 1013750 },
+    "sep25": { "currentAssets": 29233528, "totalAssets": 29715528, "currentLiabilities": 25157942, "equity": 4556433 }
+  },
+  "splits": {
+    "tradeReceivables": { "sep26": 10072008, "jun26": 9332240, "sep25": 24852818 },
+    "statutoryPayables": { "sep26": 11171787, "jun26": 11588557, "sep25": 4877333 },
+    "tradePayables": { "sep26": 3502431, "jun26": 2800734, "sep25": 4153601 }
+  },
+  "relatedParties": {
+    "dueFrom": [
+      { "name": "Macwest", "sep26": 11694503, "jun26": 11491355, "sep25": 2314936 },
+      { "name": "A director", "sep26": 883674, "jun26": 0, "sep25": 0 },
+      { "name": "Vertex Ridge", "sep26": 504647, "jun26": 611318, "sep25": 0 },
+      { "name": "Infini", "sep26": 300641, "jun26": 300641, "sep25": 0 },
+      { "name": "Powertech", "sep26": 126565, "jun26": 126565, "sep25": 0 }
+    ],
+    "dueTo": [
+      { "name": "Cypress Energy", "sep26": 7309304, "jun26": 6833088, "sep25": 11765777 },
+      { "name": "Buckle & Grits", "sep26": 1556055, "jun26": 1556055, "sep25": 2845995 },
+      { "name": "Vertex Ridge", "sep26": 150000, "jun26": 106671, "sep25": 0 },
+      { "name": "Macwest", "sep26": 15140, "jun26": 873063, "sep25": 8000 }
+    ]
+  },
+  "cashFlow": {
+    "period": "9M to 30 Sep 2026",
+    "opening": 202118,
+    "closing": 685132,
+    "items": [
+      { "name": "Result before tax", "value": -14278, "group": "Trading" },
+      { "name": "Depreciation", "value": 93713, "group": "Trading" },
+      { "name": "Exchange difference", "value": -288797, "group": "Trading" },
+      { "name": "Audit fee provision", "value": 127200, "group": "Trading" },
+      { "name": "Corporate tax paid", "value": -68746, "group": "Trading" },
+      { "name": "Growth & Sustainability Levy paid", "value": -66442, "group": "Trading" },
+      { "name": "Prior-year adjustment", "value": 10236, "group": "Trading" },
+      { "name": "Trade receivables collected", "value": 11182308, "group": "Working capital" },
+      { "name": "Increase in due from related parties", "value": -5121839, "group": "Working capital" },
+      { "name": "Trade payables settled", "value": -225124, "group": "Working capital" },
+      { "name": "Due to related parties settled", "value": -5145216, "group": "Working capital" }
+    ]
+  },
+  "reconciliation": {
+    "openingEquityJunePack": 1741363,
+    "openingEquitySepPack": 2707741
+  }
+}

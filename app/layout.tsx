@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "North-Brook — Board Report Q2 2026",
-  description: "Q2 2026, Q1 vs Q2 and H1 2026 vs H1 2025 management reporting for the period ended 30 June 2026.",
+  title: "North-Brook — Board Report Q3 2026",
+  description: "Nine months to 30 September 2026 against 2025 and against 30 June 2026 — presented by the CFO to the board.",
   icons: { icon: "/favicon.svg" },
 };
 

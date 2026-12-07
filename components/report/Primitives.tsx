@@ -264,7 +264,7 @@ export function MoneyDelta({ value }: { value: number }) {
   return (
     <span className="tnum" style={{ color: tone }}>
       {value > 0 ? "+" : ""}
-      {moneyShort(value).replace("GH¢ ", "")}
+      {moneyShort(value).replace(/GH¢\s/, "")}
     </span>
   );
 }

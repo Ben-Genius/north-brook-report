@@ -26,7 +26,7 @@ import {
 } from "recharts";
 import type { TooltipContentProps } from "recharts";
 import { Legend } from "@/components/report/Primitives";
-import { axisMoney, money, pct } from "@/lib/report/format";
+import { axisMoney, money, moneyShort, pct } from "@/lib/report/format";
 
 const INK3 = "var(--ink-3)";
 const AXIS = "var(--axis)";
@@ -101,17 +101,24 @@ export function ChartFrame({
   height = 260,
   children,
   legend,
+  legendTop = false,
   footnote,
 }: {
   height?: number;
   children: ReactNode;
   legend?: { name: string; color: string }[];
+  legendTop?: boolean;
   footnote?: string;
 }) {
   return (
     <div>
+      {legend && legendTop && (
+        <div className="mb-4">
+          <Legend items={legend} />
+        </div>
+      )}
       <div style={{ width: "100%", height }}>{children}</div>
-      {legend && (
+      {legend && !legendTop && (
         <div className="mt-3">
           <Legend items={legend} />
         </div>
@@ -270,10 +277,15 @@ export function WaterfallChart({
   steps,
   height = 320,
   format = money,
+  legendNames = { add: "Adds", subtract: "Subtracts", total: "Subtotal" },
+  barLabel,
 }: {
   steps: WaterfallStep[];
   height?: number;
   format?: (v: number) => string;
+  legendNames?: { add: string; subtract: string; total: string };
+  /** When given, every bar carries this label above it (a bridge); otherwise only totals are labelled. */
+  barLabel?: (value: number, isTotal: boolean) => string;
 }) {
   // Each bar floats between its start and end level, so steps and subtotals that
   // cross zero are drawn where they really sit (a stacked invisible base cannot do this).
@@ -304,14 +316,15 @@ export function WaterfallChart({
   return (
     <ChartFrame
       height={height}
+      legendTop={Boolean(barLabel)}
       legend={[
-        { name: "Adds", color: "var(--series-1)" },
-        { name: "Subtracts", color: "var(--critical)" },
-        { name: "Subtotal", color: "var(--ink)" },
+        { name: legendNames.total, color: "var(--ink)" },
+        { name: legendNames.add, color: "var(--series-1)" },
+        { name: legendNames.subtract, color: "var(--critical)" },
       ]}
     >
       <ResponsiveContainer>
-        <BarChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -6 }}>
+        <BarChart data={data} margin={{ top: barLabel ? 24 : 12, right: 12, bottom: 4, left: -6 }}>
           <CartesianGrid stroke={GRID} strokeDasharray="0" vertical={false} />
           <XAxis
             dataKey="period"
@@ -319,9 +332,9 @@ export function WaterfallChart({
             tickLine={false}
             stroke={AXIS}
             interval={0}
-            angle={narrow ? -55 : -18}
-            textAnchor="end"
-            height={narrow ? 86 : 62}
+            angle={narrow ? -55 : barLabel ? 0 : -18}
+            textAnchor={narrow || !barLabel ? "end" : "middle"}
+            height={narrow ? 86 : barLabel ? 32 : 62}
           />
           <YAxis tick={axisTick} tickLine={false} axisLine={false} width={54} tickFormatter={axisMoney} />
           <ReferenceLine y={0} stroke={AXIS} />
@@ -348,6 +361,54 @@ export function WaterfallChart({
             {data.map((d) => (
               <Cell key={d.period} fill={d.color} />
             ))}
+            {/* Direct-label the totals only: the start and end are what the reader came for. */}
+            <LabelList
+              dataKey="value"
+              content={(props) => {
+                const { x, y, width, height: h, index } = props as {
+                  x: number;
+                  y: number;
+                  width: number;
+                  height: number;
+                  index: number;
+                };
+                const row = data[index];
+                if (barLabel && row) {
+                  return (
+                    <text
+                      x={x + width / 2}
+                      y={y - 7}
+                      textAnchor="middle"
+                      fontSize={narrow ? 10 : 12}
+                      fill="var(--ink-2)"
+                      className="tnum"
+                    >
+                      {barLabel(row.value, row.isTotal)}
+                    </text>
+                  );
+                }
+                if (!row?.isTotal) return null;
+                // Tall bar: print inside its top in white, clear of the axis. Sliver: sit just
+                // above the zero line, where a neighbouring step can't be.
+                const label = moneyShort(row.value);
+                const inside = Math.abs(h) > 40 && width >= label.length * 7 + 8;
+                const below = row.value < 0 && !inside && Math.abs(h) > 4;
+                return (
+                  <text
+                    // First and last totals align to their outer edge, clear of the axis and card edge.
+                    x={index === 0 ? x : index === data.length - 1 ? x + width : x + width / 2}
+                    y={inside ? y + 18 : below ? y + h + 16 : y - 8}
+                    textAnchor={index === 0 ? "start" : index === data.length - 1 ? "end" : "middle"}
+                    fontSize={narrow ? 11 : 12}
+                    fontWeight={600}
+                    fill={inside ? "white" : "var(--ink)"}
+                    className="tnum"
+                  >
+                    {label}
+                  </text>
+                );
+              }}
+            />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
